@@ -4,14 +4,18 @@ import PageHeader from "@/components/PageHeader";
 import Row from "@/components/Row";
 import ScrollReveal from "@/components/ScrollReveal";
 import ContactCta from "@/components/ContactCta";
-import { team } from "@/data/team";
-import { stats } from "@/data/services";
+import { alternates, type Lang } from "@/i18n/config";
+import { getDict } from "@/i18n";
+import { getStats, getTeam } from "@/data/localized";
 
-export const metadata: Metadata = {
-  title: "About — NeaEras",
-  description:
-    "NeaEras is a two-person studio building web, mobile, and enterprise products.",
-};
+export function generateMetadata({ params }: { params: { lang: Lang } }): Metadata {
+  const t = getDict(params.lang);
+  return {
+    title: t.about.metaTitle,
+    description: t.meta.description,
+    alternates: alternates(params.lang, "/about"),
+  };
+}
 
 const stack = [
   { group: "Frontend", items: ["Next.js", "Astro", "React", "Tailwind", "Framer Motion", "GSAP"] },
@@ -21,30 +25,31 @@ const stack = [
   { group: "Tooling", items: ["Vercel", "PostHog", "Git", "TypeScript"] },
 ];
 
-export default function AboutPage() {
+export default function AboutPage({ params }: { params: { lang: Lang } }) {
+  const { lang } = params;
+  const dict = getDict(lang);
+  const t = dict.about;
+  const stats = getStats(lang);
+  const team = getTeam(lang);
   return (
     <>
-      <PageHeader title="The studio" label="About" size="text-[16vw] md:text-[15vw]">
-        a small studio for ambitious work, based in Helsinki.
+      <PageHeader title={t.title} label={t.label} size={dict.sizes.about}>
+        {t.text}
       </PageHeader>
 
       <div className="pt-20 md:pt-32">
-        <Row label="Who">
+        <Row label={t.who}>
           <ScrollReveal>
             <p className="max-w-[26ch] text-3xl font-medium leading-[1.08] tracking-[-0.03em] md:text-[44px]">
-              NeaEras is a two-person studio based in Helsinki. We build
-              websites, mobile apps, brand identities, and internal systems —
-              from one-page marketing sites to 80+ university portals.
+              {t.whoLead}
             </p>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/70">
-              We take on work where design and engineering are the same
-              conversation. One of us writes the code; the other shapes how it
-              looks and feels. No handoffs. No middle layer.
+              {t.whoText}
             </p>
           </ScrollReveal>
         </Row>
 
-        <Row label="In numbers">
+        <Row label={t.numbers}>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
             {stats.map((s) => (
               <ScrollReveal key={s.label}>
@@ -57,7 +62,7 @@ export default function AboutPage() {
           </div>
         </Row>
 
-        <Row label="Team">
+        <Row label={t.team}>
           <div className="grid gap-x-6 gap-y-14 sm:grid-cols-2">
             {team.map((m) => (
               <ScrollReveal key={m.name}>
@@ -88,11 +93,11 @@ export default function AboutPage() {
           </div>
         </Row>
 
-        <Row label="Tools we reach for">
+        <Row label={t.tools}>
           <div className="space-y-8">
-            {stack.map((g) => (
+            {stack.map((g, gi) => (
               <ScrollReveal key={g.group}>
-                <h3 className="text-xl font-semibold tracking-tight">{g.group}</h3>
+                <h3 className="text-xl font-semibold tracking-tight">{t.groups[gi] ?? g.group}</h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {g.items.map((i) => (
                     <span
@@ -109,7 +114,7 @@ export default function AboutPage() {
         </Row>
       </div>
 
-      <ContactCta />
+      <ContactCta lang={lang} />
     </>
   );
 }

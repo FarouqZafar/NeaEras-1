@@ -1,25 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import type { Dict } from "@/i18n";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const budgets = ["< 5k€", "5–15k€", "15–50k€", "50k€+"];
-const scopes = ["Website", "Mobile App", "Brand", "Enterprise System"];
 
-export default function ContactForm() {
+export default function ContactForm({ t }: { t: Dict["form"] }) {
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
     const fd = new FormData(e.currentTarget);
-    const subject = `NeaEras — new inquiry from ${fd.get("name") ?? "site"}`;
+    const subject = `${t.subject} ${fd.get("name") ?? "site"}`;
     const body = [
-      `Name: ${fd.get("name")}`,
-      `Email: ${fd.get("email")}`,
-      `Scope: ${fd.get("scope")}`,
-      `Budget: ${fd.get("budget")}`,
+      `${t.name}: ${fd.get("name")}`,
+      `${t.email}: ${fd.get("email")}`,
+      `${t.scope}: ${fd.get("scope")}`,
+      `${t.budget}: ${fd.get("budget")}`,
       "",
       `${fd.get("message")}`,
     ].join("\n");
@@ -31,26 +31,26 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-10">
-      <Field label="01 / Name" name="name" required placeholder="Your name" />
+      <Field label={`01 / ${t.name}`} name="name" required placeholder={t.namePlaceholder} />
       <Field
-        label="02 / Email"
+        label={`02 / ${t.email}`}
         name="email"
         type="email"
         required
-        placeholder="you@domain.com"
+        placeholder={t.emailPlaceholder}
       />
-      <Radios label="03 / Scope" name="scope" options={scopes} />
-      <Radios label="04 / Budget" name="budget" options={budgets} />
+      <Radios label={`03 / ${t.scope}`} name="scope" options={t.scopes} />
+      <Radios label={`04 / ${t.budget}`} name="budget" options={budgets} />
       <div className="space-y-3">
         <label htmlFor="message" className="label block text-ink/60">
-          05 / Tell us about the project
+          05 / {t.message}
         </label>
         <textarea
           id="message"
           name="message"
           rows={6}
           required
-          placeholder="What are you building, and when does it need to ship?"
+          placeholder={t.messagePlaceholder}
           className="w-full resize-none border-b hairline bg-transparent py-3 text-lg outline-none placeholder:text-ink/35 focus:border-ink"
         />
       </div>
@@ -60,11 +60,11 @@ export default function ContactForm() {
         disabled={status === "sending"}
         className="rounded-full bg-accent px-8 py-4 text-sm font-medium uppercase tracking-wide text-ink transition-transform hover:scale-[1.03] disabled:opacity-40"
       >
-        {status === "sending" ? "Sending…" : "Send inquiry →"}
+        {status === "sending" ? t.sending : t.send}
       </button>
       {status === "sent" && (
         <p role="status" className="label text-ink/70">
-          Opening your mail client…
+          {t.opening}
         </p>
       )}
     </form>

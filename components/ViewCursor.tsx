@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /** A round badge that follows the mouse over anything with a data-cursor label. */
-export default function ViewCursor() {
+export default function ViewCursor({ label }: { label: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function ViewCursor() {
 
   return (
     <div ref={ref} aria-hidden className="view-cursor">
-      <span>View</span>
+      <span>{label}</span>
     </div>
   );
 }

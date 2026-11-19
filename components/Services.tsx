@@ -5,10 +5,24 @@ import Link from "next/link";
 import Image from "next/image";
 import clsx from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
-import { services } from "@/data/services";
-import { serviceExtras } from "@/data/serviceCards";
+import type { Service } from "@/data/services";
+import type { serviceExtras as ServiceExtras } from "@/data/serviceCards";
+import { href, type Lang } from "@/i18n/config";
+import type { Dict } from "@/i18n";
 
-export default function Services() {
+export default function Services({
+  lang,
+  t,
+  size,
+  services,
+  extras: serviceExtras,
+}: {
+  lang: Lang;
+  t: Dict["servicesSection"];
+  size: string;
+  services: Service[];
+  extras: typeof ServiceExtras;
+}) {
   const [active, setActive] = useState(0);
   const service = services[active];
   const extra = serviceExtras[service.slug];
@@ -17,26 +31,28 @@ export default function Services() {
     <section id="services">
       <div className="px-5 pb-8 pt-28 md:px-6 md:pb-12 md:pt-44">
         <h3 className="font-display text-xl font-extrabold uppercase tracking-tight md:text-[34px]">
-          One small studio for
+          {t.small}
         </h3>
-        <h2 className="mt-2 font-display font-extrabold uppercase leading-[0.86] tracking-[-0.04em] text-[13.4vw] md:mt-4 md:text-[13.9vw]">
-          Everything
+        <h2
+          className={`mt-2 font-display font-extrabold uppercase leading-[0.86] tracking-[-0.04em] md:mt-4 ${size}`}
+        >
+          {t.big[0]}
           <br />
-          digital.
+          {t.big[1]}
         </h2>
       </div>
 
       <div className="bg-black px-5 py-16 text-white md:px-6 md:py-24">
         <div className="flex items-center justify-between">
           <h2 className="font-display text-4xl font-extrabold uppercase tracking-[-0.02em] md:text-[50px]">
-            Services
+            {t.heading}
           </h2>
           <span aria-hidden className="text-3xl text-accent">
             ✳
           </span>
         </div>
 
-        <div role="tablist" aria-label="Services" className="mt-8 flex flex-wrap gap-3">
+        <div role="tablist" aria-label={t.heading} className="mt-8 flex flex-wrap gap-3">
           {services.map((s, i) => (
             <button
               key={s.slug}
@@ -76,7 +92,7 @@ export default function Services() {
                   {service.tagline} {service.description}
                 </p>
                 <Link
-                  href={`/services/${service.slug}`}
+                  href={href(lang, `/services/${service.slug}`)}
                   className="mt-10 inline-flex w-fit items-center gap-3 text-sm font-medium hover:underline md:mt-auto"
                 >
                   {service.title} <span aria-hidden>→</span>
@@ -109,7 +125,7 @@ export default function Services() {
               {extra.cards.map((c) => (
                 <Link
                   key={c.title}
-                  href={`/services/${service.slug}`}
+                  href={href(lang, `/services/${service.slug}`)}
                   className="group flex min-h-[230px] w-[78vw] shrink-0 snap-start flex-col rounded-xl bg-white p-6 text-black sm:w-[340px]"
                 >
                   <h4 className="font-display text-lg font-extrabold uppercase tracking-tight">
@@ -117,7 +133,7 @@ export default function Services() {
                   </h4>
                   <p className="mt-4 text-[15px] leading-relaxed">{c.text}</p>
                   <span className="mt-auto self-end pt-6 text-sm font-medium">
-                    Learn more{" "}
+                    {t.learnMore}{" "}
                     <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">
                       →
                     </span>

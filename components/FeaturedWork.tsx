@@ -1,46 +1,35 @@
 import Link from "next/link";
-import Media from "./Media";
-import ScrollReveal from "./ScrollReveal";
-import { projects } from "@/data/projects";
+import WorkNameList from "./WorkNameList";
+import { href, type Lang } from "@/i18n/config";
+import { getDict } from "@/i18n";
+import { getProjects } from "@/data/localized";
 
-export default function FeaturedWork() {
-  const featured = [projects[3], projects[0], projects[2], projects[5]];
+/** Home page work section: a list of large project names on black. */
+export default function FeaturedWork({ lang }: { lang: Lang }) {
+  const t = getDict(lang).featured;
+  const items = getProjects(lang).map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    category: p.category,
+    year: p.year,
+    cover: p.images[0] ?? null,
+    color: p.color,
+    link: href(lang, `/work/${p.slug}`),
+  }));
 
   return (
-    <section className="px-5 py-24 md:px-[10%] md:py-32">
-      <div className="grid gap-x-4 gap-y-16 md:grid-cols-2 md:gap-y-28">
-        {featured.map((p, i) => {
-          const wide = i % 3 === 0;
-          return (
-            <ScrollReveal key={p.slug} className={wide ? "md:col-span-2" : ""}>
-              <Link href={`/work/${p.slug}`} data-cursor="View" className="group block">
-                <div
-                  className={`relative overflow-hidden bg-paper ${
-                    wide ? "aspect-[16/10]" : "aspect-[4/5]"
-                  }`}
-                >
-                  <Media
-                    project={p}
-                    index={wide ? 0 : 1}
-                    sizes={wide ? "80vw" : "(max-width: 768px) 100vw, 40vw"}
-                  />
-                </div>
-                <div className="mt-3 text-[11px] font-bold uppercase leading-[1.5] tracking-wide">
-                  {p.name}
-                  <br />
-                  <span className="font-medium">{p.caption}</span>
-                </div>
-              </Link>
-            </ScrollReveal>
-          );
-        })}
+    <section className="bg-ink px-5 py-24 text-warm md:px-[6vw] md:py-36">
+      <div className="mb-10 flex items-end justify-between md:mb-16">
+        <div className="label">{t.label}</div>
+        <div className="label">({String(items.length).padStart(2, "0")})</div>
       </div>
-      <div className="mt-20 text-center md:mt-28">
+      <WorkNameList items={items} />
+      <div className="mt-16 md:mt-24">
         <Link
-          href="/work"
-          className="inline-flex items-center gap-3 rounded-full border border-ink px-6 py-3 text-xs font-medium uppercase tracking-wide transition-colors hover:border-accent hover:bg-accent"
+          href={href(lang, "/work")}
+          className="inline-flex items-center gap-3 rounded-full border border-warm px-6 py-3 text-xs font-medium uppercase tracking-wide transition-colors hover:border-accent hover:bg-accent hover:text-ink"
         >
-          See all projects →
+          {t.all}
         </Link>
       </div>
     </section>

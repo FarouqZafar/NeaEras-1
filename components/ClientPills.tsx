@@ -8,6 +8,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import type { Dict } from "@/i18n";
 
 const clients = [
   { name: "Sonia House", bg: "#FF5A36", fg: "#151515", rotate: -6 },
@@ -60,7 +61,7 @@ function Pill({
   );
 }
 
-export default function ClientPills() {
+export default function ClientPills({ t }: { t: Dict["pills"] }) {
   const ref = useRef<HTMLElement>(null);
   const still = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({
@@ -83,8 +84,7 @@ export default function ClientPills() {
           className="mt-14 max-w-[19rem] text-[17px] leading-snug md:ml-[62.5%]"
           style={still ? undefined : { opacity: captionOpacity }}
         >
-          <strong>Our clients</strong> — are restaurants, spas, founders and
-          institutions making progress.
+          <strong>{t.label}</strong> — {t.text}
         </motion.p>
       </div>
     </section>

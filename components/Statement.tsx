@@ -1,4 +1,6 @@
-export default function Statement() {
+import type { Dict } from "@/i18n";
+
+export default function Statement({ t }: { t: Dict["statement"] }) {
   return (
     <section
       className="relative overflow-hidden"
@@ -9,12 +11,12 @@ export default function Statement() {
     >
       <div className="mx-auto flex min-h-[80svh] max-w-4xl flex-col items-center justify-center px-6 py-32 text-center">
         <p className="font-serif text-3xl leading-[1.15] tracking-tight md:text-[46px]">
-          So what makes a digital experience good?
+          {t.q1}
           <br />
-          And how do we build one?
+          {t.q2}
         </p>
         <p className="mt-16 text-lg md:mt-24 md:text-2xl">
-          Here is some of the work that answers it:
+          {t.lead}
         </p>
         <span aria-hidden className="nudge mt-6 text-5xl font-extralight md:text-6xl">
           ↓

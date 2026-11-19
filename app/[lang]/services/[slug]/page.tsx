@@ -5,44 +5,61 @@ import ScrollReveal from "@/components/ScrollReveal";
 import Image from "next/image";
 import Row from "@/components/Row";
 import ContactCta from "@/components/ContactCta";
-import { services, process } from "@/data/services";
-import { serviceExtras } from "@/data/serviceCards";
+import { services as baseServices } from "@/data/services";
+import { alternates, href, type Lang } from "@/i18n/config";
+import { getDict } from "@/i18n";
+import { getProcess, getServiceExtras, getServices } from "@/data/localized";
+
+type Params = { lang: Lang; slug: string };
 
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  return baseServices.map((s) => ({ slug: s.slug }));
 }
 
 export function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Params;
 }): Metadata {
-  const service = services.find((s) => s.slug === params.slug);
+  const service = getServices(params.lang).find((s) => s.slug === params.slug);
   if (!service) return {};
   return {
     title: `${service.title} — NeaEras`,
     description: service.tagline,
+    alternates: alternates(params.lang, `/services/${service.slug}`),
   };
 }
 
 export default function ServicePage({
   params,
 }: {
-  params: { slug: string };
+  params: Params;
 }) {
+  const { lang } = params;
+  const t = getDict(lang).service;
+  const services = getServices(lang);
+  const process = getProcess(lang);
   const service = services.find((s) => s.slug === params.slug);
   if (!service) notFound();
 
-  const extra = serviceExtras[service.slug];
+  const extra = getServiceExtras(lang)[service.slug];
   const next = services.find((s) => s.slug === service.nextSlug);
+
+  // Shrink the giant title so its longest word fits the screen.
+  // One capital letter is about 0.68 of the font size wide.
+  const longest = Math.max(...service.title.split(/\s+/).map((w) => w.length));
+  const fit = { "--fit": `${(88 / (0.68 * longest)).toFixed(2)}vw` } as React.CSSProperties;
 
   return (
     <>
       <section className="px-5 pb-8 pt-28 md:px-6 md:pb-12 md:pt-44">
         <div className="font-display text-xl font-extrabold uppercase tracking-tight md:text-[34px]">
-          Service {service.num.replace("S", "")} —
+          {t.service} {service.num.replace("S", "")} —
         </div>
-        <h1 className="mt-2 text-balance font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[12.5vw] md:mt-4 md:text-[10.5vw]">
+        <h1
+          style={fit}
+          className="mt-2 text-balance font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[length:min(12.5vw,var(--fit))] md:mt-4 md:text-[length:min(10.5vw,var(--fit))]"
+        >
           {service.title}
         </h1>
       </section>
@@ -95,7 +112,7 @@ export default function ServicePage({
       </section>
 
       <div className="pt-20 md:pt-32">
-        <Row label="What you get">
+        <Row label={t.get}>
           <ul className="border-b hairline">
             {service.deliverables.map((d) => (
               <ScrollReveal key={d}>
@@ -107,7 +124,7 @@ export default function ServicePage({
           </ul>
         </Row>
 
-        <Row label="Good fit if">
+        <Row label={t.fit}>
           <div className="grid gap-3 sm:grid-cols-2">
             {service.whereItFits.map((f) => (
               <ScrollReveal key={f}>
@@ -119,7 +136,7 @@ export default function ServicePage({
           </div>
         </Row>
 
-        <Row label="At the end">
+        <Row label={t.end}>
           <ol className="space-y-6">
             {service.whatYoullHave.map((w, i) => (
               <ScrollReveal key={w}>
@@ -134,7 +151,7 @@ export default function ServicePage({
           </ol>
         </Row>
 
-        <Row label="How we work">
+        <Row label={t.how}>
           <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-4">
             {process.map((p) => (
               <ScrollReveal key={p.num}>
@@ -148,7 +165,7 @@ export default function ServicePage({
           </div>
         </Row>
 
-        <Row label="Questions">
+        <Row label={t.questions}>
           <div className="border-b hairline">
             {service.faq.map((f) => (
               <details key={f.q} className="group border-t hairline">
@@ -169,12 +186,12 @@ export default function ServicePage({
 
         {next && (
           <Link
-            href={`/services/${next.slug}`}
+            href={href(lang, `/services/${next.slug}`)}
             className="group block border-t hairline px-5 py-14 md:px-6 md:py-20"
           >
-            <div className="label text-ink/60">Next service</div>
+            <div className="label text-ink/60">{t.next}</div>
             <div className="mt-4 flex items-end justify-between gap-6">
-              <span className="font-display text-4xl font-extrabold uppercase leading-[0.9] tracking-[-0.04em] transition-colors group-hover:text-accent md:text-7xl">
+              <span className="min-w-0 font-display text-4xl font-extrabold uppercase leading-[0.9] tracking-[-0.04em] transition-colors [overflow-wrap:anywhere] group-hover:text-accent md:text-7xl">
                 {next.title}
               </span>
               <span
@@ -188,7 +205,7 @@ export default function ServicePage({
         )}
       </div>
 
-      <ContactCta />
+      <ContactCta lang={lang} />
     </>
   );
 }

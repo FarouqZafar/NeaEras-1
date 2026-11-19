@@ -2,22 +2,26 @@ import Link from "next/link";
 import Image from "next/image";
 import ScrollReveal from "./ScrollReveal";
 import Row from "./Row";
-import { team } from "@/data/team";
-import { stats, process } from "@/data/services";
+import { href, type Lang } from "@/i18n/config";
+import { getDict } from "@/i18n";
+import { getProcess, getStats, getTeam } from "@/data/localized";
 
-export default function StudioFacts() {
+export default function StudioFacts({ lang }: { lang: Lang }) {
+  const t = getDict(lang).facts;
+  const stats = getStats(lang);
+  const process = getProcess(lang);
+  const team = getTeam(lang);
   return (
     <section className="pt-24 md:pt-40">
-      <Row label="About">
+      <Row label={t.about}>
         <ScrollReveal>
           <p className="max-w-[22ch] text-3xl font-medium leading-[1.08] tracking-[-0.03em] md:max-w-[26ch] md:text-[44px]">
-            NeaEras is a two-person studio building web, mobile and enterprise
-            products for teams who care about the details.
+            {t.aboutText}
           </p>
         </ScrollReveal>
       </Row>
 
-      <Row label="In numbers">
+      <Row label={t.numbers}>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {stats.map((s) => (
             <ScrollReveal key={s.label}>
@@ -30,7 +34,7 @@ export default function StudioFacts() {
         </div>
       </Row>
 
-      <Row label="How we work">
+      <Row label={t.how}>
         <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-4">
           {process.map((p) => (
             <ScrollReveal key={p.num}>
@@ -44,7 +48,7 @@ export default function StudioFacts() {
         </div>
       </Row>
 
-      <Row label="Two people">
+      <Row label={t.people}>
         <div className="grid gap-10 sm:grid-cols-2">
           {team.map((m) => (
             <ScrollReveal key={m.name}>
@@ -69,10 +73,10 @@ export default function StudioFacts() {
           ))}
         </div>
         <Link
-          href="/about"
+          href={href(lang, "/about")}
           className="mt-10 inline-flex rounded-full border border-ink px-6 py-3 text-xs font-medium uppercase tracking-wide transition-colors hover:border-accent hover:bg-accent"
         >
-          About the studio →
+          {t.aboutLink}
         </Link>
       </Row>
     </section>

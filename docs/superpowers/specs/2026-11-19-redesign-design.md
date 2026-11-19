@@ -44,3 +44,12 @@ it did not look like the reference sites. Version 2 follows each reference close
 - Motion: page fade (`app/template.tsx`), headline line reveal, "View" badge that follows the mouse over work pictures, smooth anchor scroll. All respect reduced-motion.
 - Basics: share picture, sitemap, robots, not-found page, focus styles, skip link, form labels.
 - A production build passes (24 pages).
+
+## Languages (added later on 2026-11-19)
+
+- Three languages: English (no prefix), Finnish (`/fi`), Turkish (`/tr`). No automatic language detection.
+- Pages live in `app/[lang]/`. `middleware.ts` sends unprefixed addresses to the English pages.
+- Interface texts: `i18n/en.ts`, `i18n/fi.ts`, `i18n/tr.ts`. Data texts: `data/translations/fi.ts` and `tr.ts`, merged in `data/localized.ts`.
+- Giant heading sizes are per language (`sizes` in each `i18n` file). Tailwind scans `i18n/`.
+- Finnish and Turkish texts are machine-written DRAFTS. A native speaker must review them.
+- The language switch (EN / FI / TR) is in the menu. Each page has `hreflang` links, and the sitemap lists all three languages.

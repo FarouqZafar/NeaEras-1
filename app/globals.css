@@ -207,3 +207,14 @@ body {
     animation: none !important;
   }
 }
+
+/* Finnish and Turkish have long words. Let them break inside narrow columns. */
+p,
+li,
+dd,
+h3,
+h4,
+.label {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}

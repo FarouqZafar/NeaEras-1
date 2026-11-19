@@ -1,35 +1,37 @@
 import Link from "next/link";
 import Image from "next/image";
+import { href, type Lang } from "@/i18n/config";
+import { getDict } from "@/i18n";
 
-export default function ContactCta() {
+export default function ContactCta({ lang }: { lang: Lang }) {
+  const t = getDict(lang).cta;
   return (
     <section className="guides overflow-hidden border-t hairline px-5 py-24 md:px-6 md:py-32">
       <div className="grid items-center gap-12 md:grid-cols-2">
         <div>
           <h2 className="font-display text-5xl font-extrabold leading-[1] tracking-[-0.03em] text-ink/85 md:text-[100px]">
-            Looking to start a digital project?
+            {t.title}
           </h2>
           <p className="mt-6 max-w-sm text-lg leading-snug text-ink/60">
-            We&apos;re big on collaboration, and small enough to care. No brief
-            is too small or too complex.
+            {t.text}
           </p>
           <div className="mt-8 flex items-center gap-3">
             <Link
-              href="/contact"
+              href={href(lang, "/contact")}
               className="rounded-full border border-ink px-6 py-3.5 text-sm font-medium uppercase tracking-wide transition-colors hover:border-accent hover:bg-accent"
             >
-              Contact us →
+              {t.button}
             </Link>
             <a
               href="mailto:hello@neaeras.com"
-              aria-label="Email NeaEras"
+              aria-label={t.emailLabel}
               className="grid h-12 w-12 place-items-center rounded-full bg-accent text-lg transition-transform hover:scale-110"
             >
               @
             </a>
             <Link
-              href="/work"
-              aria-label="See our projects"
+              href={href(lang, "/work")}
+              aria-label={t.workLabel}
               className="grid h-12 w-12 place-items-center rounded-full bg-ink text-lg text-paper transition-transform hover:scale-110"
             >
               ↗

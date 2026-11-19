@@ -4,22 +4,28 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import Media from "@/components/Media";
 import ScrollReveal from "@/components/ScrollReveal";
-import { projects } from "@/data/projects";
+import { projects as baseProjects } from "@/data/projects";
+import { alternates, href, type Lang } from "@/i18n/config";
+import { getDict } from "@/i18n";
+import { getProjects } from "@/data/localized";
+
+type Params = { lang: Lang; slug: string };
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return baseProjects.map((p) => ({ slug: p.slug }));
 }
 
 export function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Params;
 }): Metadata {
-  const project = projects.find((p) => p.slug === params.slug);
+  const project = getProjects(params.lang).find((p) => p.slug === params.slug);
   if (!project) return {};
   return {
     title: `${project.name} — NeaEras`,
     description: project.description,
+    alternates: alternates(params.lang, `/work/${project.slug}`),
   };
 }
 
@@ -29,8 +35,11 @@ const body = "mt-8 max-w-[30rem] text-[15px] leading-relaxed text-warm/85 md:tex
 export default function ProjectPage({
   params,
 }: {
-  params: { slug: string };
+  params: Params;
 }) {
+  const { lang } = params;
+  const t = getDict(lang).project;
+  const projects = getProjects(lang);
   const index = projects.findIndex((p) => p.slug === params.slug);
   if (index === -1) notFound();
 
@@ -38,16 +47,16 @@ export default function ProjectPage({
   const next = projects[(index + 1) % projects.length];
   const gallery = project.images.slice(1);
   const facts = [
-    { label: "Client", value: project.name },
-    { label: "Scope", value: project.category },
-    { label: "Year", value: project.year },
+    { label: t.client, value: project.name },
+    { label: t.scope, value: project.category },
+    { label: t.year, value: project.year },
   ];
 
   return (
     <>
       <Link
-        href={`/work/${next.slug}`}
-        aria-label={`Next project: ${next.name}`}
+        href={href(lang, `/work/${next.slug}`)}
+        aria-label={`${t.nextLabel}: ${next.name}`}
         className="fixed right-5 top-20 z-30 grid h-14 w-14 place-items-center bg-warm text-3xl text-ink transition-transform hover:translate-x-1 md:right-[6vw] md:top-24"
       >
         →
@@ -75,7 +84,7 @@ export default function ProjectPage({
         style={{ background: "linear-gradient(to bottom, #F2ECE7 50%, #151515 50%)" }}
       >
         <div className="group relative aspect-[16/10] overflow-hidden rounded-lg bg-smoke md:aspect-video">
-          <Media project={project} sizes="100vw" priority />
+          <Media project={project} pictureWord={t.picture} sizes="100vw" priority />
         </div>
       </div>
 
@@ -89,7 +98,7 @@ export default function ProjectPage({
 
         <section className="pt-24 md:pt-40">
           <ScrollReveal>
-            <h3 className={h3}>The Challenge</h3>
+            <h3 className={h3}>{t.challenge}</h3>
             <p className={body}>{project.challenge}</p>
           </ScrollReveal>
         </section>
@@ -99,7 +108,7 @@ export default function ProjectPage({
             {[1, 2].map((i) => (
               <ScrollReveal key={i}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-smoke">
-                  <Media project={project} index={i} sizes="(max-width: 768px) 100vw, 44vw" />
+                  <Media project={project} pictureWord={t.picture} index={i} sizes="(max-width: 768px) 100vw, 44vw" />
                 </div>
               </ScrollReveal>
             ))}
@@ -108,7 +117,7 @@ export default function ProjectPage({
 
         <section className="pt-24 md:ml-[51.5%] md:pt-40">
           <ScrollReveal>
-            <h3 className={h3}>The Solution</h3>
+            <h3 className={h3}>{t.solution}</h3>
             <p className={body}>{project.solution}</p>
             <ul className="mt-6 max-w-[30rem] list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-warm/85 md:text-base">
               {project.solutionPoints.map((point) => (
@@ -121,14 +130,14 @@ export default function ProjectPage({
         {gallery.length >= 3 && (
           <ScrollReveal className="mt-16 md:mt-24">
             <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-smoke">
-              <Media project={project} index={3} sizes="100vw" />
+              <Media project={project} pictureWord={t.picture} index={3} sizes="100vw" />
             </div>
           </ScrollReveal>
         )}
 
         <section className="pt-24 md:pt-40">
           <ScrollReveal>
-            <h3 className={h3}>The Impact</h3>
+            <h3 className={h3}>{t.impact}</h3>
             <p className={body}>{project.impact}</p>
           </ScrollReveal>
         </section>
@@ -138,7 +147,7 @@ export default function ProjectPage({
             {gallery.length >= 4 && (
               <ScrollReveal>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-smoke">
-                  <Media project={project} index={4} sizes="(max-width: 768px) 100vw, 44vw" />
+                  <Media project={project} pictureWord={t.picture} index={4} sizes="(max-width: 768px) 100vw, 44vw" />
                 </div>
               </ScrollReveal>
             )}
@@ -148,7 +157,7 @@ export default function ProjectPage({
                   <div className="relative h-[86%] aspect-[390/844] overflow-hidden rounded-[1.6rem] border-4 border-black shadow-2xl">
                     <Image
                       src={project.mobile}
-                      alt={`${project.name} on a phone`}
+                      alt={`${project.name} — ${t.onPhone}`}
                       fill
                       sizes="300px"
                       className="object-cover object-top"
@@ -161,7 +170,7 @@ export default function ProjectPage({
               [5, 6].map((i) => (
                 <ScrollReveal key={i}>
                   <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-smoke">
-                    <Media project={project} index={i} sizes="(max-width: 768px) 100vw, 44vw" />
+                    <Media project={project} pictureWord={t.picture} index={i} sizes="(max-width: 768px) 100vw, 44vw" />
                   </div>
                 </ScrollReveal>
               ))}
@@ -181,18 +190,18 @@ export default function ProjectPage({
               rel="noreferrer"
               className="ml-2 text-sm underline underline-offset-4 hover:text-white"
             >
-              Visit the live site →
+              {t.visit}
             </a>
           )}
         </div>
 
         <section className="mt-24 border-t hairline-light pt-6 md:mt-36">
           <h4 className="font-serif text-3xl italic tracking-[-0.02em] md:text-[40px]">
-            Next Project
+            {t.next}
           </h4>
           <Link
-            href={`/work/${next.slug}`}
-            data-cursor="Next"
+            href={href(lang, `/work/${next.slug}`)}
+            data-cursor={t.nextCursor}
             className="group mt-8 grid gap-8 md:grid-cols-2"
           >
             <div>
@@ -204,7 +213,7 @@ export default function ProjectPage({
               </p>
             </div>
             <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-smoke">
-              <Media project={next} sizes="(max-width: 768px) 100vw, 44vw" />
+              <Media project={next} pictureWord={t.picture} sizes="(max-width: 768px) 100vw, 44vw" />
             </div>
           </Link>
         </section>
@@ -212,9 +221,9 @@ export default function ProjectPage({
 
       <section className="bg-warm px-5 py-24 text-ink md:px-[6vw] md:py-40">
         <h3 className="font-serif text-[11vw] leading-[1.05] tracking-[-0.02em] md:max-w-[85%] md:text-[104px]">
-          Want to build something like this?{" "}
-          <Link href="/contact" className="underline decoration-1 underline-offset-[0.12em] hover:opacity-70">
-            Let&apos;s talk.
+          {t.closing}{" "}
+          <Link href={href(lang, "/contact")} className="underline decoration-1 underline-offset-[0.12em] hover:opacity-70">
+            {t.talk}
           </Link>
         </h3>
       </section>

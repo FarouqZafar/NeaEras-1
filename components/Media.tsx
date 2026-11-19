@@ -8,12 +8,14 @@ export default function Media({
   sizes,
   priority = false,
   position = "object-top",
+  pictureWord = "picture",
 }: {
   project: Project;
   index?: number;
   sizes: string;
   priority?: boolean;
   position?: string;
+  pictureWord?: string;
 }) {
   const src = project.images[index];
 
@@ -21,7 +23,7 @@ export default function Media({
     return (
       <Image
         src={src}
-        alt={`${project.name} — picture ${index + 1}`}
+        alt={`${project.name} — ${pictureWord} ${index + 1}`}
         fill
         sizes={sizes}
         priority={priority}
