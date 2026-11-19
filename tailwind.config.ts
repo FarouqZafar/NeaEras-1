@@ -5,17 +5,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0A0A0A",
-        bone: "#F0EDE6",
-        gold: "#C9A96E",
-        smoke: "#1A1A1A",
+        paper: "#F7F6F3",
+        warm: "#F2ECE7",
+        clay: "#DAD5CE",
+        blush: "#FFD9CC",
+        ink: "#151515",
+        smoke: "#1E1E1E",
+        accent: "#FF5A36",
       },
       fontFamily: {
-        display: ["var(--font-syne)", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
         mono: ["var(--font-space-mono)", "monospace"],
       },
       letterSpacing: {
-        tightest: "-0.04em",
+        tightest: "-0.045em",
       },
     },
   },

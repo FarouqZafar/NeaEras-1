@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import PageHeader from "@/components/PageHeader";
+import Row from "@/components/Row";
 import ScrollReveal from "@/components/ScrollReveal";
-import RevealLine from "@/components/RevealLine";
+import ContactCta from "@/components/ContactCta";
 import { team } from "@/data/team";
+import { stats } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "About — NeaEras",
@@ -21,128 +24,92 @@ const stack = [
 export default function AboutPage() {
   return (
     <>
-      <section className="px-6 md:px-10 pt-40 md:pt-48 pb-20">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="flex items-center gap-3 text-[10px] uppercase tracking-widest text-bone/50 mb-8">
-            <span className="h-px w-10 bg-gold" />
-            <span>About — The Studio</span>
-          </div>
-          <h1 className="font-display font-semibold tracking-tightest leading-[0.88] text-6xl md:text-[10vw] lg:text-[8vw] max-w-6xl">
-            <RevealLine index={0}>A small studio</RevealLine>
-            <RevealLine index={1}>
-              <span className="italic">for </span>ambitious
-            </RevealLine>
-            <RevealLine index={2} className="text-gold">
-              work.
-            </RevealLine>
-          </h1>
-        </div>
-      </section>
+      <PageHeader title="The studio" label="About" size="text-[16vw] md:text-[15vw]">
+        a small studio for ambitious work, based in Helsinki.
+      </PageHeader>
 
-      <section className="px-6 md:px-10 py-20 border-t hairline">
-        <div className="mx-auto max-w-[1600px] grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <div className="text-[10px] uppercase tracking-widest text-bone/40">
-              (01) Who
-            </div>
-          </div>
-          <div className="md:col-span-8 space-y-6 text-lg md:text-xl text-bone/80 leading-relaxed max-w-3xl">
-            <p>
-              NeaEras is a two-person studio based in Helsinki. We build websites,
-              mobile apps, brand identities, and internal systems — from
-              one-page marketing sites to 80+ university portals.
+      <div className="pt-20 md:pt-32">
+        <Row label="Who">
+          <ScrollReveal>
+            <p className="max-w-[26ch] text-3xl font-medium leading-[1.08] tracking-[-0.03em] md:text-[44px]">
+              NeaEras is a two-person studio based in Helsinki. We build
+              websites, mobile apps, brand identities, and internal systems —
+              from one-page marketing sites to 80+ university portals.
             </p>
-            <p>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/70">
               We take on work where design and engineering are the same
               conversation. One of us writes the code; the other shapes how it
               looks and feels. No handoffs. No middle layer.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 md:px-10 py-20 md:py-28 border-t hairline">
-        <div className="mx-auto max-w-[1600px]">
-          <ScrollReveal>
-            <div className="text-[10px] uppercase tracking-widest text-bone/40 mb-10">
-              (02) Team
-            </div>
           </ScrollReveal>
-          <div className="grid md:grid-cols-2 gap-px bg-bone/10">
+        </Row>
+
+        <Row label="In numbers">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+            {stats.map((s) => (
+              <ScrollReveal key={s.label}>
+                <div className="font-display text-5xl font-extrabold tracking-tightest md:text-7xl">
+                  {s.value}
+                </div>
+                <div className="label mt-3 text-ink/60">{s.label}</div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </Row>
+
+        <Row label="Team">
+          <div className="grid gap-x-6 gap-y-14 sm:grid-cols-2">
             {team.map((m) => (
-              <ScrollReveal key={m.name} className="bg-ink">
-                <div className="p-8 md:p-12 h-full flex flex-col gap-6">
-                  <div className="flex items-center gap-5">
-                    <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border hairline shrink-0">
-                      <Image
-                        src={m.avatar}
-                        alt={m.name}
-                        fill
-                        sizes="(max-width: 768px) 80px, 96px"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div>
-                      <div className="font-display font-semibold text-3xl md:text-4xl tracking-tightest">
-                        {m.name}
-                      </div>
-                      <div className="text-xs uppercase tracking-widest text-bone/50 mt-1">
-                        {m.role}
-                      </div>
-                    </div>
-                  </div>
-                  <p className="text-bone/70 leading-relaxed max-w-md">
-                    {m.bio}
-                  </p>
-                  <a
-                    href={m.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-xs uppercase tracking-widest hover:text-gold border-b hairline hover:border-gold pb-1 w-fit"
-                    data-hover
-                  >
-                    LinkedIn →
-                  </a>
+              <ScrollReveal key={m.name}>
+                <div className="relative h-32 w-32 overflow-hidden rounded-full bg-warm md:h-44 md:w-44">
+                  <Image
+                    src={m.avatar}
+                    alt={m.name}
+                    fill
+                    sizes="176px"
+                    className="object-cover"
+                  />
                 </div>
+                <h2 className="mt-6 text-3xl font-semibold tracking-tight md:text-4xl">
+                  {m.name}
+                </h2>
+                <div className="label mt-2 text-ink/60">{m.role}</div>
+                <p className="mt-5 max-w-md leading-relaxed text-ink/70">{m.bio}</p>
+                <a
+                  href={m.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-6 inline-flex rounded-full border border-ink px-5 py-2.5 text-xs font-medium uppercase tracking-wide transition-colors hover:border-accent hover:bg-accent"
+                >
+                  LinkedIn →
+                </a>
               </ScrollReveal>
             ))}
           </div>
-        </div>
-      </section>
+        </Row>
 
-      <section className="px-6 md:px-10 py-20 md:py-28 border-t hairline">
-        <div className="mx-auto max-w-[1600px]">
-          <ScrollReveal>
-            <div className="text-[10px] uppercase tracking-widest text-bone/40 mb-6">
-              (03) Tech Stack
-            </div>
-            <h2 className="font-display font-semibold tracking-tightest text-5xl md:text-7xl mb-12">
-              Tools we reach for.
-            </h2>
-          </ScrollReveal>
-          <div className="grid gap-px bg-bone/10 md:grid-cols-2">
+        <Row label="Tools we reach for">
+          <div className="space-y-8">
             {stack.map((g) => (
-              <ScrollReveal key={g.group} className="bg-ink">
-                <div className="p-8 md:p-10">
-                  <div className="text-xs uppercase tracking-widest text-bone/50 mb-5">
-                    {g.group}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {g.items.map((i) => (
-                      <span
-                        key={i}
-                        className="text-sm px-3 py-1 border hairline text-bone/80"
-                      >
-                        {i}
-                      </span>
-                    ))}
-                  </div>
+              <ScrollReveal key={g.group}>
+                <h3 className="text-xl font-semibold tracking-tight">{g.group}</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {g.items.map((i) => (
+                    <span
+                      key={i}
+                      className="rounded-full border hairline px-4 py-1.5 text-sm text-ink/80"
+                    >
+                      {i}
+                    </span>
+                  ))}
                 </div>
               </ScrollReveal>
             ))}
           </div>
-        </div>
-      </section>
+        </Row>
+      </div>
+
+      <ContactCta />
     </>
   );
 }

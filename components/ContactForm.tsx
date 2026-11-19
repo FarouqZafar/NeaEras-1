@@ -42,28 +42,28 @@ export default function ContactForm() {
       <Radios label="03 / Scope" name="scope" options={scopes} />
       <Radios label="04 / Budget" name="budget" options={budgets} />
       <div className="space-y-3">
-        <label className="block text-[10px] uppercase tracking-widest text-bone/40">
+        <label htmlFor="message" className="label block text-ink/60">
           05 / Tell us about the project
         </label>
         <textarea
+          id="message"
           name="message"
           rows={6}
           required
           placeholder="What are you building, and when does it need to ship?"
-          className="w-full bg-transparent border-b hairline focus:border-gold outline-none py-3 text-lg resize-none"
+          className="w-full resize-none border-b hairline bg-transparent py-3 text-lg outline-none placeholder:text-ink/35 focus:border-ink"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center gap-3 text-xs uppercase tracking-widest border-b hairline pb-2 hover:text-gold hover:border-gold transition-colors disabled:opacity-40"
-        data-hover
+        className="rounded-full bg-accent px-8 py-4 text-sm font-medium uppercase tracking-wide text-ink transition-transform hover:scale-[1.03] disabled:opacity-40"
       >
         {status === "sending" ? "Sending…" : "Send inquiry →"}
       </button>
       {status === "sent" && (
-        <p className="text-xs uppercase tracking-widest text-gold">
+        <p role="status" className="label text-ink/70">
           Opening your mail client…
         </p>
       )}
@@ -86,15 +86,16 @@ function Field({
 }) {
   return (
     <div className="space-y-3">
-      <label className="block text-[10px] uppercase tracking-widest text-bone/40">
+      <label htmlFor={name} className="label block text-ink/60">
         {label}
       </label>
       <input
+        id={name}
         type={type}
         name={name}
         required={required}
         placeholder={placeholder}
-        className="w-full bg-transparent border-b hairline focus:border-gold outline-none py-3 text-lg"
+        className="w-full border-b hairline bg-transparent py-3 text-lg outline-none placeholder:text-ink/35 focus:border-ink"
       />
     </div>
   );
@@ -110,24 +111,18 @@ function Radios({
   options: string[];
 }) {
   return (
-    <div className="space-y-3">
-      <label className="block text-[10px] uppercase tracking-widest text-bone/40">
-        {label}
-      </label>
+    <fieldset className="space-y-3">
+      <legend className="label mb-3 block text-ink/60">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
-          <label
-            key={o}
-            className="cursor-pointer"
-            data-hover
-          >
+          <label key={o} className="cursor-pointer">
             <input type="radio" name={name} value={o} className="peer sr-only" />
-            <span className="block text-sm px-4 py-2 border hairline peer-checked:border-gold peer-checked:text-gold transition-colors">
+            <span className="block rounded-full border border-ink/30 px-5 py-2.5 text-sm transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
               {o}
             </span>
           </label>
         ))}
       </div>
-    </div>
+    </fieldset>
   );
 }

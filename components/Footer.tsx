@@ -1,46 +1,42 @@
 import Link from "next/link";
+import Logo from "./Logo";
+import { services } from "@/data/services";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t hairline mt-32">
-      <div className="mx-auto max-w-[1600px] px-6 md:px-10 py-10 grid gap-8 md:grid-cols-4 text-xs uppercase tracking-widest">
-        <div className="md:col-span-2">
-          <Link
-            href="/"
-            className="font-display font-bold tracking-tightest text-2xl normal-case"
-          >
-            NeaEras<span className="text-gold">.</span>
-          </Link>
-          <p className="mt-4 text-bone/50 normal-case tracking-normal max-w-sm">
-            A two-person studio building web, mobile, and enterprise products
-            from Helsinki.
-          </p>
+    <footer className="flex min-h-[100svh] flex-col justify-between bg-black px-5 pb-4 pt-24 text-white">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-10 text-base md:grid-cols-12">
+        <div className="col-span-2 flex flex-col gap-4 md:col-span-5">
+          <span>Helsinki, Finland</span>
+          <a href="mailto:hello@neaeras.com" className="w-fit hover:underline">
+            hello@neaeras.com
+          </a>
+          <span>Designed and built by NeaEras ©{year}</span>
         </div>
-        <div className="space-y-2">
-          <div className="text-bone/40">Navigate</div>
-          <div className="flex flex-col gap-1 normal-case tracking-normal">
-            <Link href="/work" className="hover:text-gold">Work</Link>
-            <Link href="/about" className="hover:text-gold">About</Link>
-            <Link href="/contact" className="hover:text-gold">Contact</Link>
-          </div>
+
+        <div className="flex flex-col gap-4 md:col-span-2">
+          <Link href="/work" className="w-fit hover:underline">Our work</Link>
+          <Link href="/#services" className="w-fit hover:underline">How we help</Link>
         </div>
-        <div className="space-y-2">
-          <div className="text-bone/40">Contact</div>
-          <div className="flex flex-col gap-1 normal-case tracking-normal">
-            <a href="mailto:hello@neaeras.com" className="hover:text-gold">
-              hello@neaeras.com
-            </a>
-            <span className="text-bone/50">Helsinki, FI</span>
-          </div>
+
+        <div className="flex flex-col gap-4 md:col-span-2">
+          <Link href="/about" className="w-fit hover:underline">The studio</Link>
+          <Link href="/contact" className="w-fit hover:underline">Get in touch</Link>
+        </div>
+
+        <div className="col-span-2 flex flex-col gap-4 md:col-span-3">
+          {services.map((s) => (
+            <Link key={s.slug} href={`/services/${s.slug}`} className="w-fit hover:underline">
+              {s.title}
+            </Link>
+          ))}
         </div>
       </div>
-      <div className="border-t hairline">
-        <div className="mx-auto max-w-[1600px] px-6 md:px-10 py-4 flex items-center justify-between text-[10px] uppercase tracking-widest text-bone/40">
-          <span>© {year} NeaEras</span>
-          <span>All rights reserved</span>
-        </div>
-      </div>
+
+      <Link href="/" aria-label="NeaEras — home" className="mt-24 block">
+        <Logo className="block h-auto w-full" />
+      </Link>
     </footer>
   );
 }
