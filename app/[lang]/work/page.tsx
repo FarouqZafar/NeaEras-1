@@ -89,10 +89,12 @@ export default function WorkPage({ params }: { params: { lang: Lang } }) {
                       <dt>{t.project.scope} |</dt>
                       <dd>{p.category}</dd>
                     </div>
-                    <div className="flex gap-1.5">
-                      <dt>{t.project.year} |</dt>
-                      <dd>{p.year}</dd>
-                    </div>
+                    {p.year && (
+                      <div className="flex gap-1.5">
+                        <dt>{t.project.year} |</dt>
+                        <dd>{p.year}</dd>
+                      </div>
+                    )}
                   </dl>
                   <Link
                     href={link}

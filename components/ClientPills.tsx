@@ -11,22 +11,24 @@ import {
 import type { Dict } from "@/i18n";
 
 const clients = [
-  { name: "Sonia House", bg: "#FF5A36", fg: "#151515", rotate: -6 },
-  { name: "Pullokiska", bg: "#151515", fg: "#F7F6F3", rotate: 4 },
-  { name: "Caveman's Burger", bg: "#FFD9CC", fg: "#151515", rotate: -3 },
-  { name: "Kellin Kynnet", bg: "#DAD5CE", fg: "#151515", rotate: 7 },
-  { name: "Ostim University", bg: "#FFFFFF", fg: "#151515", rotate: -5 },
-  { name: "Yemeni Ravintola", bg: "#FF5A36", fg: "#151515", rotate: 3 },
-  { name: "Blackstone", bg: "#151515", fg: "#F7F6F3", rotate: -8 },
-  { name: "Zenith", bg: "#FFFFFF", fg: "#151515", rotate: 5 },
-  { name: "Ansari", bg: "#FFD9CC", fg: "#151515", rotate: -2 },
-  { name: "Wecontrol", bg: "#DAD5CE", fg: "#151515", rotate: 6 },
+  { name: "Pullokiska", bg: "#FF5A36", fg: "#151515", rotate: -6 },
+  { name: "Kello & Kellari", bg: "#151515", fg: "#F7F6F3", rotate: 4 },
+  { name: "Sonia House", bg: "#FFD9CC", fg: "#151515", rotate: -3 },
+  { name: "Hilot by Jembrao", bg: "#DAD5CE", fg: "#151515", rotate: 7 },
+  { name: "RingLink", bg: "#FFFFFF", fg: "#151515", rotate: -5 },
+  { name: "Qama", bg: "#FF5A36", fg: "#151515", rotate: 3 },
+  { name: "Snacky", bg: "#151515", fg: "#F7F6F3", rotate: -8 },
+  { name: "Kellin Kynnet", bg: "#FFD9CC", fg: "#151515", rotate: 5 },
+  { name: "Caveman's Burger", bg: "#DAD5CE", fg: "#151515", rotate: -2 },
+  { name: "Black Stone", bg: "#FFFFFF", fg: "#151515", rotate: 6 },
+  { name: "Ansari", bg: "#FF5A36", fg: "#151515", rotate: -4 },
+  { name: "WeControl", bg: "#151515", fg: "#F7F6F3", rotate: 3 },
 ];
 
 // Each pill gets its own slice of the scroll. The last slice ends at 0.85,
 // so all pills stay on screen for a moment before the section moves on.
 const FIRST = 0.05;
-const STEP = 0.075;
+const STEP = 0.063;
 const LENGTH = 0.07;
 
 function Pill({

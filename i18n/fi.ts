@@ -55,6 +55,7 @@ const fi: Dict = {
     big: ["Kaiken", "digin."],
     heading: "Palvelut",
     learnMore: "Lue lisää",
+    projects: "Projektit",
   },
   facts: {
     about: "Meistä",

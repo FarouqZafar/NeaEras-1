@@ -55,6 +55,7 @@ const en = {
     big: ["Everything", "digital."],
     heading: "Services",
     learnMore: "Learn more",
+    projects: "Projects",
   },
   facts: {
     about: "About",

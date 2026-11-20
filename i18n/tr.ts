@@ -55,6 +55,7 @@ const tr: Dict = {
     big: ["Dijital", "her şey."],
     heading: "Hizmetler",
     learnMore: "Daha fazlası",
+    projects: "Projeler",
   },
   facts: {
     about: "Hakkımızda",

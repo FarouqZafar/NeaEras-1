@@ -50,7 +50,7 @@ export default function ProjectPage({
     { label: t.client, value: project.name },
     { label: t.scope, value: project.category },
     { label: t.year, value: project.year },
-  ];
+  ].filter((f) => f.value);
 
   return (
     <>

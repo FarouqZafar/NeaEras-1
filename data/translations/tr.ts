@@ -2,6 +2,44 @@ import type { DataText } from "./types";
 
 const tr: DataText = {
   projects: {
+    pullokiska: {
+      category: "Web Tasarım ve Markalama",
+      description:
+        "Finlandiyalı yerel bir işletme için eksiksiz marka kimliği ve duyarlı web sitesi. Tam görsel kimlik paketi.",
+      caption: "Yol kenarının klasiği, yeniden çizildi.",
+      headline: "Yol kenarındaki bir klasiğe yeni bir kimlik",
+      statement: "1957'den beri aynı kahve demliği. Bugüne yakışan daha net bir yüz.",
+      challenge:
+        "Pullokiska, onlarca yıllık geçmişi olan ama tutarlı bir marka kimliği neredeyse hiç bulunmayan, simge hâline gelmiş bir büfe. Öğle menüsü her gün değişiyor ve ziyaretçilerin çoğu menüye yoldayken telefondan bakıyor.",
+      solution:
+        "Eksiksiz bir görsel kimlik çizdik ve insanların asıl aradığı iki şeyin etrafında duyarlı bir site kurduk: bugünün öğle menüsü ve yol tarifi.",
+      solutionPoints: [
+        "Baskı ve ekran için logo, renk ve tipografi sistemi",
+        "Tek bakışta okunan haftalık öğle menüsü",
+        "Büfenin kendine has karakterini koruyan fotoğraflar ve üslup",
+      ],
+      impact:
+        "Büfe artık yol kenarındaki tabeladan telefondaki menüye kadar göründüğü her yerde tek ve aynı yer gibi görünüyor.",
+    },
+    "kello-kellari": {
+      category: "Web Tasarım ve Geliştirme",
+      description:
+        "Kellokoski'deki bir restoran, kafe ve bar için web sitesi. Eksiksiz menü, her gün güncellenen öğle yemeği listesi, teslimat ve mekân kiralama bilgileri, arama motorları için yapılandırılmış veri.",
+      caption: "Günün öğle menüsünü en öne koyan bir köy restoranı.",
+      headline: "Kello & Kellari için günün öğle menüsü en önde",
+      statement: "İyi yemek, daha iyi bir keyif ve her zaman güncel bir menü.",
+      challenge:
+        "Kello & Kellari, tek binada restoran, kafe ve bar. Misafirler her gün aynı şeyleri soruyor: öğle yemeğinde ne var, menüde ne var, mekân açık mı. Yanıtlar değişiyor, ekibin ise web sitesi düzenlemeye vakti yok.",
+      solution:
+        "Yemeği merkeze alan sakin, koyu ve krem tonlarında bir site tasarladık ve Next.js ile geliştirdik. Öğle yemeği listesi küçük bir öğle yemeği servisinden geliyor; böylece mutfak listeyi tek bir yerden güncelliyor.",
+      solutionPoints: [
+        "Her gün kendiliğinden güncellenen haftalık öğle yemeği listesi",
+        "Anlaşılır sayfalarda eksiksiz menü, teslimat bölgesi ve mekân kiralama",
+        "Arama motorlarının okuyabildiği restoran verileri",
+      ],
+      impact:
+        "Misafirler günün öğle menüsünü, menüyü ve çalışma saatlerini saniyeler içinde görüyor; ekip de tasarıma dokunmadan içeriği değiştiriyor.",
+    },
     "sonia-spa-wellness": {
       category: "Web Tasarım ve Geliştirme",
       description:
@@ -21,43 +59,61 @@ const tr: DataText = {
       impact:
         "Spanın artık her misafiri yönlendirebileceği tek bir adresi var. Ekip; kampanyaları, paketleri ve galeriyi kolayca güncel tutuyor, talepler de tek bir gelen kutusuna düşüyor.",
     },
-    "cavemans-burger": {
-      category: "Web + Mobil Uygulama",
+    "hilot-by-jembrao": {
+      category: "Web Tasarım ve Geliştirme",
       description:
-        "GloriaFood üzerinden komisyonsuz sipariş sistemi entegre edilmiş restoran web sitesi. WebView ödeme adımına sahip, siteye eşlik eden React Native mobil uygulaması.",
-      caption: "Komisyonsuz sipariş.",
-      headline: "Caveman's Burger için aracısız sipariş",
-      statement: "Müşterisi kendisinde kalan bir burger markası.",
+        "Rovaniemi'deki özel bir Hilot masaj stüdyosu için web sitesi. İngilizce ve Fince, bir iletişim formu ve stüdyo sahibinin metinleri ve görselleri kendisinin düzenlediği özel bir yönetim sayfası.",
+      caption: "Kadim ritüel, Arktik dinginlik.",
+      headline: "Bir Filipin şifa geleneğini Laponya'ya, çevrimiçi dünyaya taşımak",
+      statement: "Sakin bir pratik için sakin bir site.",
       challenge:
-        "Teslimat platformları her siparişten pay alıyor ve müşteri ilişkisini de ellerinde tutuyor. Caveman's Burger, bir teknoloji ekibi yönetmek zorunda kalmadan hem webde hem telefonda kendi kanalına sahip olmak istiyordu.",
+        "Hilot, Finlandiya'da çok az kişinin bildiği geleneksel bir Filipin şifa masajı. Rovaniemi'deki stüdyonun bunu anlatması, güven kazanması ve ayrıca konaklama ve ağırlama hizmetlerini de İngilizce ve Fince olarak sunması gerekiyordu.",
       solution:
-        "GloriaFood üzerinden sipariş alan cesur bir Astro sitesi ve aynı ödeme adımını paylaşan bir React Native uygulaması geliştirdik.",
+        "Önce hikâyeyi anlatan, satışı sonraya bırakan koyu mavi, editoryal bir site tasarladık. Sayfaları önceden oluşturulan hızlı bir React sitesi; içerik için de kendi küçük yönetim sayfası var.",
       solutionPoints: [
-        "Restoranın kendi alan adında komisyonsuz sipariş",
-        "Site ve uygulama için tek bir menü kaynağı",
-        "Her ekrana taşınan gür sesli, ateşte ızgara tadında bir görsel kimlik",
+        "Arama motorları için doğru dil bağlantılarına sahip İngilizce ve Fince sayfalar",
+        "Özel bir yönetim sayfası: stüdyo sahibi metinleri ve görselleri geliştiriciye ihtiyaç duymadan düzenliyor",
+        "Resend üzerinden e-posta gönderen iletişim formu",
       ],
       impact:
-        "Müdavimler her cihazdan doğrudan restorana sipariş verebiliyor; bu siparişlerin kârı da mutfakta kalıyor.",
+        "Stüdyonun artık Hilot'u anlatan, her hizmeti gösteren ve talepleri alan tek bir adresi var; stüdyo sahibi de siteyi kendisi güncel tutuyor.",
     },
-    pullokiska: {
-      category: "Web Tasarım ve Markalama",
+    ringlink: {
+      category: "Mobil Uygulama",
       description:
-        "Finlandiyalı yerel bir işletme için eksiksiz marka kimliği ve duyarlı web sitesi. Tam görsel kimlik paketi.",
-      caption: "Yol kenarının klasiği, yeniden çizildi.",
-      headline: "Yol kenarındaki bir klasiğe yeni bir kimlik",
-      statement: "1957'den beri aynı kahve demliği. Bugüne yakışan daha net bir yüz.",
+        "App Store'da yayınlanan ortak grup alarmı uygulaması. Gerçek zamanlı senkronizasyon, bir widget ve Live Activity, TestFlight beta programı ve bir lansman tanıtım sayfası.",
+      caption: "Bütün grup için tek alarm.",
+      headline: "Ortak bir alarmı App Store'a taşımak",
+      statement: "Herkes için aynı anda çalan bir alarm.",
       challenge:
-        "Pullokiska, onlarca yıllık geçmişi olan ama tutarlı bir marka kimliği neredeyse hiç bulunmayan, simge hâline gelmiş bir büfe. Öğle menüsü her gün değişiyor ve ziyaretçilerin çoğu menüye yoldayken telefondan bakıyor.",
+        "Grup planları, bir kişi uyuyakaldığında bozulur. RingLink'in, telefonlar arasında gerçek zamanlı olarak senkron kalan alarmlara ihtiyacı vardı.",
       solution:
-        "Eksiksiz bir görsel kimlik çizdik ve insanların asıl aradığı iki şeyin etrafında duyarlı bir site kurduk: bugünün öğle menüsü ve yol tarifi.",
+        "Uygulamayı Supabase üzerinde SwiftUI ve AlarmKit ile native olarak geliştirdik, bir TestFlight betası yürüttük ve App Store inceleme sürecinden geçirdik.",
       solutionPoints: [
-        "Baskı ve ekran için logo, renk ve tipografi sistemi",
-        "Tek bakışta okunan haftalık öğle menüsü",
-        "Büfenin kendine has karakterini koruyan fotoğraflar ve üslup",
+        "Grup üyeleri arasında gerçek zamanlı senkronizasyon",
+        "Lansman öncesinde bir TestFlight beta programı",
+        "Lansman için bir tanıtım sayfası ve beta davet e-postaları",
+      ],
+      impact: "RingLink, App Store'da yayında.",
+    },
+    snacky: {
+      category: "Web Tasarım ve Geliştirme",
+      description:
+        "Dört restoranı olan Helsinkili bir burger zinciri için yeni web sitesi. Fince ve İngilizce, menüler, çalışma saatlerini içeren şube sayfaları, haberler, iş başvuruları ve çevrimiçi sipariş bağlantısı.",
+      caption: "1980'den beri Helsinki'nin efsanesi.",
+      headline: "Helsinki'nin burger efsanesine yeni bir yuva",
+      statement: "Amerikan diner'ı, Helsinki tavrı.",
+      challenge:
+        "Snacky 1980'den beri burger servis ediyor ve bugün Helsinki, Espoo, Kerava ve Järvenpää'da restoranları var. Eski site, menüyü ve şubeleri gizleyen blog tarzı bir sayfaydı. Fiyatlar ve ürün çeşitleri restorana göre değişiyor.",
+      solution:
+        "Markanın sarısı ve mavisiyle gür sesli, diner tarzı bir site tasarladık ve tüm içeriği dosyalarda tutarak Next.js ile geliştirdik. Her restoranın kendi sayfası, menüsü ve sipariş bağlantısı var.",
+      solutionPoints: [
+        "Her restoran için çalışma saatleri, menü ve sipariş içeren bir sayfa",
+        "Tek kod tabanından Fince ve İngilizce",
+        "Haberler, iş başvuruları ve e-posta gönderen iletişim formları",
       ],
       impact:
-        "Büfe artık yol kenarındaki tabeladan telefondaki menüye kadar göründüğü her yerde tek ve aynı yer gibi görünüyor.",
+        "Misafirler en yakın Snacky'yi, menüsünü ve sipariş düğmesini birkaç dokunuşta buluyor. Yeni site hazır ve alan adı geçişini bekliyor.",
     },
     "kellin-kynnet": {
       category: "Web Tasarım ve Geliştirme",
@@ -78,80 +134,81 @@ const tr: DataText = {
       impact:
         "Hizmetler, fiyatlar ve galeri tek bir yerde; stüdyo da kendini, işlerine gösterdiği özenle sunuyor.",
     },
-    "yemeni-restaurant": {
-      category: "Web Tasarım ve Geliştirme",
+    "cavemans-burger": {
+      category: "Web + Mobil Uygulama",
       description:
-        "Helsinki, Espoo ve Vantaa'daki şubeleri kapsayan çok lokasyonlu restoran web sitesi. Sağdan sola Arapça yerleşimiyle birlikte eksiksiz üç dil desteği.",
-      caption: "Üç şehir, üç dil, tek site.",
-      headline: "Üç dilde tek bir restoran sitesi",
-      statement: "Fince, İngilizce ve Arapça; her biri birinci sınıf.",
+        "GloriaFood üzerinden komisyonsuz sipariş sistemi entegre edilmiş restoran web sitesi. WebView ödeme adımına sahip, siteye eşlik eden React Native mobil uygulaması.",
+      caption: "Komisyonsuz sipariş.",
+      headline: "Caveman's Burger için aracısız sipariş",
+      statement: "Müşterisi kendisinde kalan bir burger markası.",
       challenge:
-        "Restoran üç şehre ve üç dil grubuna hizmet veriyor. Arapça sağdan sola okunduğu için, soldan sağa bir yerleşimin çevrilmiş kopyası yeterli değildi.",
+        "Teslimat platformları her siparişten pay alıyor ve müşteri ilişkisini de ellerinde tutuyor. Caveman's Burger, bir teknoloji ekibi yönetmek zorunda kalmadan hem webde hem telefonda kendi kanalına sahip olmak istiyordu.",
       solution:
-        "Arapça için eksiksiz bir sağdan sola yerleşime, Helsinki, Espoo ve Vantaa için de ortak içeriğe sahip bir Astro sitesi geliştirdik.",
+        "GloriaFood üzerinden sipariş alan cesur bir Astro sitesi ve aynı ödeme adımını paylaşan bir React Native uygulaması geliştirdik.",
       solutionPoints: [
-        "Aynalanmış metin değil, gerçek RTL yerleşim",
-        "Her şehir için çalışma saatleri ve yol tarifi içeren şube sayfaları",
-        "Telefonda hızlıca göz atılabilen bir menü",
+        "Restoranın kendi alan adında komisyonsuz sipariş",
+        "Site ve uygulama için tek bir menü kaynağı",
+        "Her ekrana taşınan gür sesli, ateşte ızgara tadında bir görsel kimlik",
       ],
       impact:
-        "Her misafir menüyü kendi dilinde okuyor ve en yakın şubeyi kendi dilinde buluyor.",
+        "Müdavimler her cihazdan doğrudan restorana sipariş verebiliyor; bu siparişlerin kârı da mutfakta kalıyor.",
     },
-    sweardictionary: {
-      category: "Ürün / SaaS",
+    blackstone: {
+      category: "Web Tasarım ve Markalama",
       description:
-        "31 dil ve 2.600+ kelime içeren çok dilli küfür sözlüğü. Eksiksiz SEO altyapısı — sitemap, hreflang, JSON-LD, 2.000+ dizine eklenmiş sayfa.",
-      caption: "Dünyanın küfürleri, hakkıyla belgelendi.",
-      headline: "Dünyanın küfürlerini hakkıyla belgelemek",
-      statement: "Bulunmak üzere tasarlanmış bir başvuru ürünü.",
+        "Dubai'deki bir tasarla-yap müteahhitlik şirketi için eksiksiz marka yenileme ve duyarlı web sitesi: logo, renkler, tipografi ve görsel kimlik.",
+      caption: "İnşa eden bir şirkete sağlam bir kimlik.",
+      headline: "Dubaili bir müteahhidin markasını yeniden inşa etmek",
+      statement: "Black Stone gibi bir isim, ağırlığı olan bir kimlik ister.",
       challenge:
-        "Bir sözlük, ancak insanlar aradığı kelimeyi bulabiliyorsa işe yarar. 31 dil ve binlerce madde söz konusu olunca, arama motorlarının her sayfayı anlaması gerekiyordu.",
+        "Black Stone, Dubai'de villalar tasarlıyor ve inşa ediyor. İşleri birinci sınıf görünüyordu, ama markası ve web sitesi binalarının seviyesinde değildi.",
       solution:
-        "Eksiksiz bir SEO temeline ve eğlenceli bir konuyu ciddiye alan editoryal bir görünüme sahip, Next.js ve Supabase tabanlı bir ürün geliştirdik.",
+        "Eksiksiz bir marka yenileme yaptık ve projeleri öne çıkaran duyarlı bir web sitesi hazırladık.",
       solutionPoints: [
-        "Her maddede sitemap, hreflang ve JSON-LD",
-        "Her kelime için ağırlık derecesi ve kültürel notlar",
-        "İnsanların ne aradığını görmek için PostHog analitiği",
+        "Yeni bir logo ve yazılı logo",
+        "Bir renk paleti ve tipografi sistemi",
+        "Projelerin başı çektiği bir web sitesi ve aynı üslupta bir şirket profili",
       ],
       impact:
-        "31 dilde 2.600'den fazla kelime yayında; 2.000'den fazla sayfa da dizine eklendi.",
+        "Şirket artık web sitesinde, şirket profilinde ve şantiye tabelalarında aynı görünüyor.",
     },
-    ringlink: {
-      category: "Mobil Uygulama",
+    "ansari-group": {
+      category: "Web Tasarım ve Markalama",
       description:
-        "App Store'da yayınlanan ortak grup alarmı uygulaması. Gerçek zamanlı senkronizasyon, TestFlight beta programı, sosyal medya lansman kampanyası.",
-      caption: "Bütün grup için tek alarm.",
-      headline: "Ortak bir alarmı App Store'a taşımak",
-      statement: "Herkes için aynı anda çalan bir alarm.",
+        "Bir aile şirketleri grubu için eksiksiz markalama hizmetleriyle birlikte profesyonel bir web sitesi: logo tasarımı, tipografi, renkler ve marka kılavuzu.",
+      caption: "Çok sayıda işletmesi olan bir gruba tek bir işaret.",
+      headline: "Çok sayıda işletmeden oluşan bir gruba tek bir kimlik",
+      statement: "Tek ve net bir işaretle anlatılan uzun bir şirket tarihi.",
       challenge:
-        "Grup planları, bir kişi uyuyakaldığında bozulur. RingLink'in, telefonlar arasında gerçek zamanlı olarak senkron kalan alarmlara ihtiyacı vardı.",
+        "Ansari grubu yıllar içinde birçok sektöre yayılarak büyüdü. Hepsinde işleyen tek bir kimliğe ve şirket tarihini açıkça anlatan bir web sitesine ihtiyacı vardı.",
       solution:
-        "Uygulamayı Supabase üzerinde React Native ve Expo ile geliştirdik, bir TestFlight betası yürüttük ve App Store inceleme sürecinden geçirdik.",
+        "Markayı logodan başlayarak oluşturduk, kılavuzu yazdık ve yeni üslupta bir web sitesi yayına aldık.",
       solutionPoints: [
-        "Grup üyeleri arasında gerçek zamanlı senkronizasyon",
-        "Lansman öncesinde bir TestFlight beta programı",
-        "Sosyal medya için lansman kampanyası görselleri",
-      ],
-      impact: "RingLink, App Store'da yayında.",
-    },
-    "ostim-university-systems": {
-      category: "Kurumsal Sistemler",
-      description:
-        "80+ üniversite web sitesi, öğrenci ödeme sistemi, başvuru portalı ve tamamen yerelde çalışan RAG destekli yapay zekâ sohbet botu (Odoo 16 modülü, LangChain, Nomic Embed, Llama 3.3).",
-      caption: "Bir üniversitenin arkasındaki sistemler.",
-      headline: "Bir üniversiteyi tek bir sistem ailesiyle yönetmek",
-      statement: "Bütün bir kampüsün güvendiği sessiz yazılım.",
-      challenge:
-        "Bir üniversite onlarca site ve formla ayakta durur. Öğrenciler günün her saatinde başvuruyor, ödeme yapıyor ve soru soruyor; veriler ise kampüsün dışına çıkamaz.",
-      solution:
-        "Odoo 16 üzerine inşa ettik: web siteleri, bir ödeme sistemi, bir başvuru portalı ve tamamen yerel donanımda çalışan bir yapay zekâ asistanı.",
-      solutionPoints: [
-        "Tek platformda 80+ üniversite web sitesi",
-        "Öğrenci ödemeleri ve başvuruları tek portalda",
-        "LangChain, Nomic Embed ve Llama 3.3 ile yerel bir RAG sohbet botu",
+        "Mavi ve altın renklerinde bir monogram logo",
+        "Tipografi, renk kodları ve marka kılavuzu",
+        "Şirket tarihini zaman çizelgesi olarak sunan bir web sitesi",
       ],
       impact:
-        "Personel siteleri, ödemeleri ve başvuruları tek bir sistemden yönetiyor; öğrenciler de verileri üniversitenin dışına çıkmadan yanıt alıyor.",
+        "Grup, her işletmesini çevrimiçinde ve baskıda tek ve tanınır bir işaret altında sunuyor.",
+    },
+    wecontrol: {
+      category: "Podcast ve Markalama",
+      description:
+        "Fikirden uygulamaya kadar üretilen bir podcast; ses prodüksiyonu ve görsel kimliğiyle birlikte: yazılı logo, renkler, tipografi ve kapak görseli.",
+      caption: "İlk fikirden bitmiş bölüme bir podcast.",
+      headline: "Bir podcast'i fikirden yayına kadar üretmek",
+      statement: "Bir programın bir sese ve bir yüze ihtiyacı vardır.",
+      challenge:
+        "WeControl bir podcast fikri olarak başladı. Bir formata, temiz bir sese ve insanların podcast uygulamasında tanıdığı bir görünüme ihtiyacı vardı.",
+      solution:
+        "Programı fikirden bitmiş ses kaydına kadar ürettik ve kimliğini tasarladık.",
+      solutionPoints: [
+        "Konsept ve ses prodüksiyonu",
+        "Bir yazılı logo, bir renk çemberi ve tipografi",
+        "Küçük boyutlarda da rahat okunan kapak görseli",
+      ],
+      impact:
+        "WeControl, tek ve tutarlı bir görünüme sahip bitmiş bir program olarak yayınlandı.",
     },
   },
   services: {

@@ -4,12 +4,27 @@ export type ServiceCard = { title: string; text: string };
 
 export const serviceExtras: Record<
   string,
-  { short: string; lead: string; image: string | null; cards: ServiceCard[] }
+  {
+    short: string;
+    lead: string;
+    image: string | null;
+    /** Projects shown in the home page tab. `image` replaces the project cover. */
+    projects: { slug: string; image?: string }[];
+    cards: ServiceCard[];
+  }
 > = {
   "web-design-development": {
     short: "Web Design",
     lead: "Fast, distinctive websites that are easy to run.",
     image: "/work/kellin-kynnet/01.jpg",
+    projects: [
+      { slug: "kellin-kynnet" },
+      { slug: "kello-kellari" },
+      { slug: "snacky" },
+      { slug: "hilot-by-jembrao" },
+      { slug: "sonia-spa-wellness" },
+      { slug: "cavemans-burger" },
+    ],
     cards: [
       { title: "UX / UI Design", text: "Clear, user-first design that carries your brand through every page." },
       { title: "Next.js & Astro", text: "Builds tuned for Core Web Vitals, so the site stays fast on a phone." },
@@ -21,7 +36,11 @@ export const serviceExtras: Record<
   "mobile-apps": {
     short: "Mobile Apps",
     lead: "iOS and Android apps, from first screen to store review.",
-    image: "/work/cavemans-burger/mobile.jpg",
+    image: "/work/ringlink/01.jpg",
+    projects: [
+      { slug: "ringlink" },
+      { slug: "cavemans-burger", image: "/work/cavemans-burger/mobile.jpg" },
+    ],
     cards: [
       { title: "React Native", text: "One codebase with Expo for both iOS and Android." },
       { title: "Backends", text: "Supabase, Firebase or a custom REST backend, wired to the app." },
@@ -34,6 +53,12 @@ export const serviceExtras: Record<
     short: "Branding",
     lead: "Identities that survive the jump from screen to print.",
     image: "/work/pullokiska/brand-01.jpg",
+    projects: [
+      { slug: "pullokiska", image: "/work/pullokiska/brand-01.jpg" },
+      { slug: "blackstone", image: "/work/blackstone/03.jpg" },
+      { slug: "ansari-group", image: "/work/ansari-group/02.jpg" },
+      { slug: "wecontrol" },
+    ],
     cards: [
       { title: "Logo Systems", text: "Primary, secondary, monogram and responsive marks." },
       { title: "Typography", text: "Type pairings with web-ready font licensing." },
@@ -46,6 +71,7 @@ export const serviceExtras: Record<
     short: "Enterprise",
     lead: "The quiet systems that keep everything running.",
     image: null,
+    projects: [],
     cards: [
       { title: "Odoo ERP", text: "Modules, workflows and custom views built on Odoo." },
       { title: "Portals", text: "Payment gateways and application portals for large user groups." },

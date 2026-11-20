@@ -2,6 +2,44 @@ import type { DataText } from "./types";
 
 const fi: DataText = {
   projects: {
+    pullokiska: {
+      category: "Verkkosuunnittelu ja brändäys",
+      description:
+        "Kokonainen brändi-identiteetti ja responsiivinen verkkosivusto suomalaiselle paikallisyritykselle. Täysi visuaalisen ilmeen paketti.",
+      caption: "Tienvarren klassikko, uudelleen piirrettynä.",
+      headline: "Uusi ilme tienvarren klassikolle",
+      statement: "Sama kahvipannu vuodesta 1957. Terävämmät kasvot tähän päivään.",
+      challenge:
+        "Pullokiska on maamerkiksi noussut kioski, jolla on vuosikymmenten historia mutta tuskin lainkaan yhtenäistä ilmettä. Lounaslista vaihtuu joka päivä, ja useimmat katsovat sen puhelimesta tien päältä.",
+      solution:
+        "Piirsimme kokonaisen visuaalisen ilmeen ja rakensimme responsiivisen sivuston niiden kahden asian ympärille, joiden takia ihmiset tulevat: päivän lounas ja ajo-ohjeet.",
+      solutionPoints: [
+        "Logo, värit ja typografia painoon ja ruudulle",
+        "Viikon lounaslista, jonka lukee yhdellä silmäyksellä",
+        "Valokuvat ja äänensävy, jotka säilyttävät kioskin oman luonteen",
+      ],
+      impact:
+        "Kioski näyttää nyt samalta paikalta kaikkialla, missä se näkyy – tienvarren kyltistä puhelimen lounaslistaan.",
+    },
+    "kello-kellari": {
+      category: "Verkkosuunnittelu ja -kehitys",
+      description:
+        "Verkkosivusto Kellokoskella toimivalle ravintolalle, kahvilalle ja baarille. Koko ruokalista, joka päivä päivittyvä lounaslista, tiedot kotiinkuljetuksesta ja tilavuokrauksesta sekä rakenteinen data hakukoneille.",
+      caption: "Kyläravintola, jossa päivän lounas on etusijalla.",
+      headline: "Päivän lounas etusijalle Kello & Kellarissa",
+      statement: "Hyvää ruokaa, parempi mieli ja ruokalista, joka on aina ajan tasalla.",
+      challenge:
+        "Kello & Kellari on ravintola, kahvila ja baari samassa rakennuksessa. Vieraat kysyvät joka päivä samoja asioita: mitä on lounaaksi, mitä ruokalistalla on ja onko paikka auki. Vastaukset vaihtuvat, eikä henkilökunnalla ole aikaa muokata verkkosivustoa.",
+      solution:
+        "Suunnittelimme rauhallisen, tumman ja kermanvaalean sivuston ruoan ympärille ja rakensimme sen Next.js:llä. Lounaslista tulee pienestä lounaspalvelusta, joten keittiö päivittää sen yhdessä paikassa.",
+      solutionPoints: [
+        "Viikon lounaslista, joka päivittyy itsestään joka päivä",
+        "Koko ruokalista, kuljetusalue ja tilavuokraus selkeillä sivuilla",
+        "Ravintolan tiedot muodossa, jota hakukoneet osaavat lukea",
+      ],
+      impact:
+        "Vieraat näkevät päivän lounaan, ruokalistan ja aukioloajat sekunneissa, ja tiimi muuttaa sisältöä koskematta ulkoasuun.",
+    },
     "sonia-spa-wellness": {
       category: "Verkkosuunnittelu ja -kehitys",
       description:
@@ -21,43 +59,61 @@ const fi: DataText = {
       impact:
         "Kylpylällä on nyt yksi paikka, jonne ohjata jokainen vieras. Tiimi pitää tarjoukset, paketit ja gallerian helposti ajan tasalla, ja yhteydenotot saapuvat yhteen postilaatikkoon.",
     },
-    "cavemans-burger": {
-      category: "Verkkosivusto + mobiilisovellus",
+    "hilot-by-jembrao": {
+      category: "Verkkosuunnittelu ja -kehitys",
       description:
-        "Ravintolan verkkosivusto, johon on integroitu välityspalkkioton tilausjärjestelmä GloriaFoodin kautta. Rinnalla React Native -mobiilisovellus WebView-kassalla.",
-      caption: "Tilaukset ilman välityspalkkioita.",
-      headline: "Tilaukset suoraan Caveman's Burgerille",
-      statement: "Burgeribrändi, joka pitää asiakkaansa itsellään.",
+        "Verkkosivusto yksityiselle Hilot-hierontastudiolle Rovaniemellä. Englanti ja suomi, yhteydenottolomake ja räätälöity hallintasivu, jolla omistaja muokkaa tekstit ja kuvat itse.",
+      caption: "Ikivanha rituaali, arktinen hiljaisuus.",
+      headline: "Filippiiniläinen hoitoperinne Lappiin – ja verkkoon",
+      statement: "Hiljainen sivusto hiljaiselle hoitoperinteelle.",
       challenge:
-        "Kuljetusalustat vievät siivun jokaisesta tilauksesta ja omistavat asiakassuhteen. Caveman's Burger halusi oman kanavan sekä verkkoon että puhelimeen – ilman omaa tekniikkatiimiä.",
+        "Hilot on perinteinen filippiiniläinen hoitava hieronta, jonka harva Suomessa tuntee. Rovaniemeläisen studion piti selittää se, ansaita luottamus ja esitellä myös majoitus- ja isännöintipalvelunsa – englanniksi ja suomeksi.",
       solution:
-        "Rakensimme rohkean Astro-sivuston, jossa tilaaminen hoituu GloriaFoodin kautta, ja sen rinnalle React Native -sovelluksen, joka käyttää samaa kassaa.",
+        "Suunnittelimme syvänsinisen, lehtimäisen sivuston, joka kertoo ensin tarinan ja myy vasta sitten. Se on nopea React-sivusto, jonka sivut esirenderöidään, ja sillä on oma pieni hallintasivu sisältöä varten.",
       solutionPoints: [
-        "Välityspalkkioton tilaaminen ravintolan omassa verkkotunnuksessa",
-        "Yksi ruokalistan lähde sivustolle ja sovellukselle",
-        "Äänekäs, liekeissä grillattu visuaalinen ilme jokaisessa näkymässä",
+        "Englannin- ja suomenkieliset sivut oikeine kielilinkkeineen hakukoneille",
+        "Räätälöity hallintasivu: omistaja muokkaa tekstit ja kuvat ilman kehittäjää",
+        "Yhteydenottolomake, jonka viestit lähtevät sähköpostiin Resendin kautta",
       ],
       impact:
-        "Kanta-asiakkaat tilaavat suoraan ravintolasta millä tahansa laitteella, ja näiden tilausten kate jää keittiölle.",
+        "Studiolla on yksi paikka, joka selittää Hilotin, esittelee jokaisen palvelun ja ottaa vastaan yhteydenotot, ja omistaja pitää sen itse ajan tasalla.",
     },
-    pullokiska: {
-      category: "Verkkosuunnittelu ja brändäys",
+    ringlink: {
+      category: "Mobiilisovellus",
       description:
-        "Kokonainen brändi-identiteetti ja responsiivinen verkkosivusto suomalaiselle paikallisyritykselle. Täysi visuaalisen ilmeen paketti.",
-      caption: "Tienvarren klassikko, uudelleen piirrettynä.",
-      headline: "Uusi ilme tienvarren klassikolle",
-      statement: "Sama kahvipannu vuodesta 1957. Terävämmät kasvot tähän päivään.",
+        "Ryhmän yhteinen herätyssovellus, julkaistu App Storessa. Reaaliaikainen synkronointi, widget ja Live Activity, TestFlight-betaohjelma ja lanseerauksen laskeutumissivu.",
+      caption: "Yksi herätys koko porukalle.",
+      headline: "Yhteinen herätyskello App Storeen",
+      statement: "Herätys, joka soi kaikille yhtä aikaa.",
       challenge:
-        "Pullokiska on maamerkiksi noussut kioski, jolla on vuosikymmenten historia mutta tuskin lainkaan yhtenäistä ilmettä. Lounaslista vaihtuu joka päivä, ja useimmat katsovat sen puhelimesta tien päältä.",
+        "Porukan suunnitelmat kaatuvat, kun yksi nukkuu pommiin. RingLink tarvitsi herätykset, jotka pysyvät synkronoituina puhelimien välillä reaaliajassa.",
       solution:
-        "Piirsimme kokonaisen visuaalisen ilmeen ja rakensimme responsiivisen sivuston niiden kahden asian ympärille, joiden takia ihmiset tulevat: päivän lounas ja ajo-ohjeet.",
+        "Rakensimme sovelluksen natiivisti SwiftUI:lla ja AlarmKitillä Supabasen päälle, ajoimme TestFlight-betan ja veimme sovelluksen App Storen tarkastuksen läpi.",
       solutionPoints: [
-        "Logo, värit ja typografia painoon ja ruudulle",
-        "Viikon lounaslista, jonka lukee yhdellä silmäyksellä",
-        "Valokuvat ja äänensävy, jotka säilyttävät kioskin oman luonteen",
+        "Reaaliaikainen synkronointi ryhmän jäsenten välillä",
+        "TestFlight-betaohjelma ennen julkaisua",
+        "Laskeutumissivu ja betakutsusähköpostit lanseeraukseen",
+      ],
+      impact: "RingLink on julkaistu App Storessa.",
+    },
+    snacky: {
+      category: "Verkkosuunnittelu ja -kehitys",
+      description:
+        "Uusi verkkosivusto helsinkiläiselle burgeriketjulle, jolla on neljä ravintolaa. Suomi ja englanti, ruokalistat, ravintolakohtaiset sivut aukioloaikoineen, uutiset, työhakemukset ja linkki verkkotilaukseen.",
+      caption: "Helsinkiläinen legenda vuodesta 1980.",
+      headline: "Uusi koti helsinkiläiselle burgerilegendalle",
+      statement: "Amerikkalainen diner, helsinkiläinen asenne.",
+      challenge:
+        "Snacky on tarjoillut burgereita vuodesta 1980, ja sillä on nyt ravintolat Helsingissä, Espoossa, Keravalla ja Järvenpäässä. Vanha sivusto oli blogityylinen sivu, joka piilotti ruokalistan ja toimipisteet. Hinnat ja valikoima vaihtelevat ravintoloittain.",
+      solution:
+        "Suunnittelimme äänekkään, diner-henkisen sivuston brändin keltaisella ja sinisellä ja rakensimme sen Next.js:llä niin, että kaikki sisältö on tiedostoissa. Jokaisella ravintolalla on oma sivu, ruokalista ja tilauslinkki.",
+      solutionPoints: [
+        "Oma sivu jokaiselle ravintolalle: aukioloajat, ruokalista ja tilaaminen",
+        "Suomi ja englanti samasta koodikannasta",
+        "Uutiset, työhakemukset ja yhteydenottolomakkeet, jotka lähettävät sähköpostia",
       ],
       impact:
-        "Kioski näyttää nyt samalta paikalta kaikkialla, missä se näkyy – tienvarren kyltistä puhelimen lounaslistaan.",
+        "Vieraat löytävät lähimmän Snackyn, sen ruokalistan ja tilauspainikkeen muutamalla napautuksella. Uusi sivusto on valmis ja odottaa verkkotunnuksen vaihtoa.",
     },
     "kellin-kynnet": {
       category: "Verkkosuunnittelu ja -kehitys",
@@ -78,80 +134,80 @@ const fi: DataText = {
       impact:
         "Palvelut, hinnat ja galleria ovat yhdessä paikassa, ja studio esittäytyy yhtä huolella kuin tekee työnsä.",
     },
-    "yemeni-restaurant": {
-      category: "Verkkosuunnittelu ja -kehitys",
+    "cavemans-burger": {
+      category: "Verkkosivusto + mobiilisovellus",
       description:
-        "Usean toimipisteen ravintolasivusto: Helsinki, Espoo ja Vantaa. Täysi kolmikielisyys ja arabian oikealta vasemmalle kulkeva RTL-asettelu.",
-      caption: "Kolme kaupunkia, kolme kieltä, yksi sivusto.",
-      headline: "Yksi ravintolasivusto kolmella kielellä",
-      statement: "Suomi, englanti ja arabia – kaikki samanarvoisina.",
+        "Ravintolan verkkosivusto, johon on integroitu välityspalkkioton tilausjärjestelmä GloriaFoodin kautta. Rinnalla React Native -mobiilisovellus WebView-kassalla.",
+      caption: "Tilaukset ilman välityspalkkioita.",
+      headline: "Tilaukset suoraan Caveman's Burgerille",
+      statement: "Burgeribrändi, joka pitää asiakkaansa itsellään.",
       challenge:
-        "Ravintola palvelee kolmea kaupunkia ja kolmea kieliryhmää. Arabiaa luetaan oikealta vasemmalle, joten vasemmalta oikealle kulkevan asettelun käännetty kopio ei riittänyt.",
+        "Kuljetusalustat vievät siivun jokaisesta tilauksesta ja omistavat asiakassuhteen. Caveman's Burger halusi oman kanavan sekä verkkoon että puhelimeen – ilman omaa tekniikkatiimiä.",
       solution:
-        "Rakensimme Astro-sivuston, jossa arabialla on täysi oikealta vasemmalle kulkeva asettelu ja Helsingin, Espoon ja Vantaan toimipisteillä yhteinen sisältö.",
+        "Rakensimme rohkean Astro-sivuston, jossa tilaaminen hoituu GloriaFoodin kautta, ja sen rinnalle React Native -sovelluksen, joka käyttää samaa kassaa.",
       solutionPoints: [
-        "Aito RTL-asettelu, ei peilattua tekstiä",
-        "Toimipistesivut aukioloaikoineen ja ajo-ohjeineen joka kaupungille",
-        "Ruokalista, jonka silmäilee nopeasti puhelimella",
+        "Välityspalkkioton tilaaminen ravintolan omassa verkkotunnuksessa",
+        "Yksi ruokalistan lähde sivustolle ja sovellukselle",
+        "Äänekäs, liekeissä grillattu visuaalinen ilme jokaisessa näkymässä",
       ],
       impact:
-        "Jokainen vieras lukee ruokalistan ja löytää lähimmän toimipisteen omalla kielellään.",
+        "Kanta-asiakkaat tilaavat suoraan ravintolasta millä tahansa laitteella, ja näiden tilausten kate jää keittiölle.",
     },
-    sweardictionary: {
-      category: "Tuote / SaaS",
+    blackstone: {
+      category: "Verkkosuunnittelu ja brändäys",
       description:
-        "Monikielinen kirosanojen hakuteos: 31 kieltä ja 2 600+ sanaa. Täysi SEO-kokonaisuus – sivukartta, hreflang, JSON-LD ja 2 000+ indeksoitua sivua.",
-      caption: "Maailman kirosanat, kunnolla dokumentoituina.",
-      headline: "Maailman kirosanat talteen – kunnolla",
-      statement: "Hakuteos, joka on rakennettu löydettäväksi.",
+        "Täydellinen brändiuudistus ja responsiivinen verkkosivusto dubailaiselle suunnittelu- ja rakennusurakoitsijalle: logo, värit, typografia ja visuaalinen ilme.",
+      caption: "Vankka ilme yritykselle, joka rakentaa.",
+      headline: "Dubailaisen rakennusurakoitsijan brändi uusiksi",
+      statement: "Black Stonen kaltainen nimi tarvitsee ilmeen, jolla on painoa.",
       challenge:
-        "Sanakirjasta on hyötyä vain, jos sana löytyy. Kun kieliä on 31 ja hakusanoja tuhansia, hakukoneiden piti ymmärtää jokainen sivu.",
+        "Black Stone suunnittelee ja rakentaa huviloita Dubaissa. Sen työ näytti ensiluokkaiselta, mutta brändi ja verkkosivusto eivät vastanneet rakennuksia.",
       solution:
-        "Rakensimme Next.js:llä ja Supabasella tuotteen, jolla on täysi SEO-perusta ja lehtimäinen ilme, joka ottaa hassun aiheen vakavasti.",
+        "Teimme täydellisen brändiuudistuksen ja responsiivisen verkkosivuston, joka nostaa projektit etusijalle.",
       solutionPoints: [
-        "Sivukartta, hreflang ja JSON-LD jokaisessa hakusanassa",
-        "Voimakkuusluokitus ja kulttuurihuomiot joka sanalle",
-        "PostHog-analytiikka, joka näyttää, mitä ihmiset hakevat",
+        "Uusi liikemerkki ja tekstilogo",
+        "Väripaletti ja typografiajärjestelmä",
+        "Projektivetoinen verkkosivusto ja samalla tyylillä tehty yritysesittely",
       ],
       impact:
-        "Yli 2 600 sanaa 31 kielellä on julkaistu, ja yli 2 000 sivua on indeksoitu.",
+        "Yritys näyttää nyt samalta verkkosivustollaan, yritysesittelyssään ja työmaatauluissaan.",
     },
-    ringlink: {
-      category: "Mobiilisovellus",
+    "ansari-group": {
+      category: "Verkkosuunnittelu ja brändäys",
       description:
-        "Ryhmän yhteinen herätyssovellus, julkaistu App Storessa. Reaaliaikainen synkronointi, TestFlight-betaohjelma ja lanseerauskampanja sosiaalisessa mediassa.",
-      caption: "Yksi herätys koko porukalle.",
-      headline: "Yhteinen herätyskello App Storeen",
-      statement: "Herätys, joka soi kaikille yhtä aikaa.",
+        "Ammattimainen verkkosivusto ja täydet brändäyspalvelut perheyritysryhmälle: logon suunnittelu, typografia, värit ja brändiohjeisto.",
+      caption: "Yksi merkki ryhmälle, jolla on monta yritystä.",
+      headline: "Yksi ilme monen yrityksen ryhmälle",
+      statement: "Pitkä yrityshistoria, kerrottuna yhdellä selkeällä merkillä.",
       challenge:
-        "Porukan suunnitelmat kaatuvat, kun yksi nukkuu pommiin. RingLink tarvitsi herätykset, jotka pysyvät synkronoituina puhelimien välillä reaaliajassa.",
+        "Ansari-ryhmä kasvoi vuosien mittaan usealle toimialalle. Se tarvitsi yhden ilmeen, joka toimii niille kaikille, ja verkkosivuston, joka kertoo yrityksen historian selkeästi.",
       solution:
-        "Rakensimme sovelluksen React Nativella ja Expolla Supabasen päälle, ajoimme TestFlight-betan ja veimme sovelluksen App Storen tarkastuksen läpi.",
+        "Loimme brändin logosta alkaen, kirjoitimme ohjeiston ja julkaisimme verkkosivuston uudella tyylillä.",
       solutionPoints: [
-        "Reaaliaikainen synkronointi ryhmän jäsenten välillä",
-        "TestFlight-betaohjelma ennen julkaisua",
-        "Lanseerauskampanjan materiaalit sosiaaliseen mediaan",
-      ],
-      impact: "RingLink on julkaistu App Storessa.",
-    },
-    "ostim-university-systems": {
-      category: "Yritysjärjestelmät",
-      description:
-        "80+ yliopiston verkkosivustoa, opiskelijoiden maksujärjestelmä, hakuportaali ja täysin paikallinen, RAG-pohjainen tekoälychatbotti (Odoo 16 -moduuli, LangChain, Nomic Embed, Llama 3.3).",
-      caption: "Järjestelmät yliopiston taustalla.",
-      headline: "Koko yliopiston arki yhden järjestelmäkokonaisuuden varassa",
-      statement: "Hiljainen ohjelmisto, jonka varassa koko kampus toimii.",
-      challenge:
-        "Yliopisto pyörii kymmenien sivustojen ja lomakkeiden varassa. Opiskelijat hakevat, maksavat ja kysyvät kellon ympäri, eikä data saa poistua kampukselta.",
-      solution:
-        "Rakensimme Odoo 16:n päälle verkkosivustot, maksujärjestelmän, hakuportaalin ja tekoälyavustajan, joka toimii kokonaan paikallisella laitteistolla.",
-      solutionPoints: [
-        "80+ yliopiston verkkosivustoa yhdellä alustalla",
-        "Opiskelijoiden maksut ja hakemukset yhdessä portaalissa",
-        "Paikallinen RAG-chatbotti: LangChain, Nomic Embed ja Llama 3.3",
+        "Monogrammilogo sinisenä ja kultaisena",
+        "Typografia, värikoodit ja brändiohjeisto",
+        "Verkkosivusto, jossa yrityksen historia on aikajanana",
       ],
       impact:
-        "Henkilökunta hallitsee sivustoja, maksuja ja hakemuksia yhdessä järjestelmässä, ja opiskelijat saavat vastauksia ilman, että heidän tietonsa poistuvat yliopistolta.",
+        "Ryhmä esittelee jokaisen yrityksensä yhden tunnistettavan merkin alla, verkossa ja painettuna.",
+    },
+    wecontrol: {
+      category: "Podcast ja brändäys",
+      description:
+        "Podcast tuotettuna ideasta toteutukseen: äänituotanto ja visuaalinen ilme – tekstilogo, värit, typografia ja kansikuva.",
+      caption: "Podcast ensimmäisestä ideasta valmiiseen jaksoon.",
+      headline: "Podcast ideasta julkaisuun",
+      statement: "Ohjelma tarvitsee äänen ja kasvot.",
+      challenge:
+        "WeControl sai alkunsa podcast-ideasta. Se tarvitsi formaatin, puhtaan äänen ja ilmeen, jonka tunnistaa podcast-sovelluksessa.",
+      solution:
+        "Tuotimme ohjelman ideasta valmiiseen ääneen ja suunnittelimme sen ilmeen.",
+      solutionPoints: [
+        "Konsepti ja äänituotanto",
+        "Tekstilogo, väriympyrä ja typografia",
+        "Kansikuva, joka erottuu pienessäkin koossa",
+      ],
+      impact: "WeControl julkaistiin valmiina ohjelmana, jolla on yksi yhtenäinen ilme.",
     },
   },
   services: {

@@ -5,13 +5,20 @@ import ClientPills from "@/components/ClientPills";
 import Services from "@/components/Services";
 import StudioFacts from "@/components/StudioFacts";
 import ContactCta from "@/components/ContactCta";
-import type { Lang } from "@/i18n/config";
+import { href, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n";
-import { getServices, getServiceExtras } from "@/data/localized";
+import { getProjects, getServices, getServiceExtras } from "@/data/localized";
 
 export default function HomePage({ params }: { params: { lang: Lang } }) {
   const { lang } = params;
   const t = getDict(lang);
+  // The Services section shows project pictures. Send only what it needs.
+  const projectCards = Object.fromEntries(
+    getProjects(lang).map((p) => [
+      p.slug,
+      { name: p.name, cover: p.images[0] ?? null, link: href(lang, `/work/${p.slug}`) },
+    ])
+  );
   return (
     <>
       <Hero t={t.hero} size={t.sizes.hero} />
@@ -24,6 +31,8 @@ export default function HomePage({ params }: { params: { lang: Lang } }) {
         size={t.sizes.services}
         services={getServices(lang)}
         extras={getServiceExtras(lang)}
+        projects={projectCards}
+        viewLabel={t.featured.view}
       />
       <StudioFacts lang={lang} />
       <ContactCta lang={lang} />

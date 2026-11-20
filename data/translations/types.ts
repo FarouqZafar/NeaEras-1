@@ -3,14 +3,17 @@ import type { FAQ } from "@/data/services";
 import type { ServiceCard } from "@/data/serviceCards";
 
 export type ProjectSlug =
-  | "sonia-spa-wellness"
-  | "cavemans-burger"
   | "pullokiska"
-  | "kellin-kynnet"
-  | "yemeni-restaurant"
-  | "sweardictionary"
+  | "kello-kellari"
+  | "sonia-spa-wellness"
+  | "hilot-by-jembrao"
   | "ringlink"
-  | "ostim-university-systems";
+  | "snacky"
+  | "kellin-kynnet"
+  | "cavemans-burger"
+  | "blackstone"
+  | "ansari-group"
+  | "wecontrol";
 
 export type ServiceSlug =
   | "web-design-development"

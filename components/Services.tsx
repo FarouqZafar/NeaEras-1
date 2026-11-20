@@ -16,16 +16,26 @@ export default function Services({
   size,
   services,
   extras: serviceExtras,
+  projects,
+  viewLabel,
 }: {
   lang: Lang;
   t: Dict["servicesSection"];
   size: string;
   services: Service[];
   extras: typeof ServiceExtras;
+  projects: Record<string, { name: string; cover: string | null; link: string }>;
+  viewLabel: string;
 }) {
   const [active, setActive] = useState(0);
+  // Which project picture shows in the open tab.
+  const [shown, setShown] = useState(0);
   const service = services[active];
   const extra = serviceExtras[service.slug];
+  const picks = extra.projects
+    .filter((p) => projects[p.slug])
+    .map((p) => ({ ...projects[p.slug], slug: p.slug, picture: p.image ?? projects[p.slug].cover }));
+  const pick = picks[Math.min(shown, picks.length - 1)];
 
   return (
     <section id="services">
@@ -61,7 +71,10 @@ export default function Services({
               id={`service-tab-${s.slug}`}
               aria-selected={i === active}
               aria-controls="service-panel"
-              onClick={() => setActive(i)}
+              onClick={() => {
+                setActive(i);
+                setShown(0);
+              }}
               className={clsx(
                 "rounded-full border px-5 py-2.5 text-sm transition-colors",
                 i === active
@@ -98,24 +111,64 @@ export default function Services({
                   {service.title} <span aria-hidden>→</span>
                 </Link>
               </div>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-smoke">
-                {extra.image ? (
-                  <Image
-                    src={extra.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover object-top"
-                  />
-                ) : (
-                  <div
-                    className="absolute inset-0 grid place-items-center font-display text-[8vw] font-extrabold uppercase tracking-tightest text-black md:text-[5vw]"
-                    style={{
-                      background:
-                        "radial-gradient(80% 90% at 20% 20%, #FFC2B0 0%, transparent 70%), #F6E7D3",
-                    }}
+              <div>
+                {pick ? (
+                  <Link
+                    href={pick.link}
+                    data-cursor={viewLabel}
+                    aria-label={pick.name}
+                    className="relative block aspect-[16/10] overflow-hidden rounded-2xl bg-smoke"
                   >
-                    {extra.short}
+                    {picks.map((p, i) =>
+                      p.picture ? (
+                        <Image
+                          key={p.slug}
+                          src={p.picture}
+                          alt=""
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className={clsx(
+                            "object-cover object-top transition-opacity duration-500",
+                            p.slug === pick.slug ? "opacity-100" : "opacity-0"
+                          )}
+                        />
+                      ) : null
+                    )}
+                  </Link>
+                ) : (
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-smoke">
+                    <div
+                      className="absolute inset-0 grid place-items-center font-display text-[8vw] font-extrabold uppercase tracking-tightest text-black md:text-[5vw]"
+                      style={{
+                        background:
+                          "radial-gradient(80% 90% at 20% 20%, #FFC2B0 0%, transparent 70%), #F6E7D3",
+                      }}
+                    >
+                      {extra.short}
+                    </div>
+                  </div>
+                )}
+                {picks.length > 0 && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <span className="label mr-1 text-white/60">{t.projects}</span>
+                    {picks.map((p, i) => (
+                      <button
+                        key={p.slug}
+                        type="button"
+                        aria-pressed={p.slug === pick.slug}
+                        onMouseEnter={() => setShown(i)}
+                        onFocus={() => setShown(i)}
+                        onClick={() => setShown(i)}
+                        className={clsx(
+                          "rounded-full border px-3.5 py-1.5 text-[13px] transition-colors",
+                          p.slug === pick.slug
+                            ? "border-accent bg-accent text-black"
+                            : "border-white/40 text-white/85 hover:border-white"
+                        )}
+                      >
+                        {p.name}
+                      </button>
+                    ))}
                   </div>
                 )}
               </div>
