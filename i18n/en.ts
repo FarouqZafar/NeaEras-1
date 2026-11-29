@@ -29,7 +29,9 @@ const en = {
     language: "Language",
   },
   hero: {
-    lines: ["We build", "digital", "experiences"],
+    lines: ["We design and", "build digital", "products that last."],
+    blurb:
+      "A Helsinki-based studio building web, mobile, and enterprise products for teams who care about every detail.",
     ticker: [
       "Because a slow website is a closed door.",
       "Because your customers decide in three seconds.",
@@ -39,23 +41,46 @@ const en = {
   statement: {
     q1: "So what makes a digital experience good?",
     q2: "And how do we build one?",
-    lead: "Here is some of the work that answers it:",
+    lead: "We’re a design and engineering studio that partners with ambitious teams to sharpen their brand, craft digital products, and ship software that scales.",
+    pillars: [
+      {
+        title: "Websites & Digital Platforms",
+        description:
+          "You get fast, distinctive web experiences engineered to convert visitors and stand out.",
+      },
+      {
+        title: "Build a Stronger Brand",
+        description:
+          "You get a visual identity and design system that people recognise, trust, and remember.",
+      },
+      {
+        title: "Enterprise Systems & AI",
+        description:
+          "You get smarter internal tools and scalable platforms that save time and drive growth.",
+      },
+      {
+        title: "Build Digital Products",
+        description:
+          "You get polished web and mobile apps that solve real problems, launch fast, and scale.",
+      },
+    ],
   },
   featured: {
-    all: "See all projects →",
+    all: "All cases",
     view: "View",
-    label: "Selected work",
+    label: "Selected cases",
   },
   pills: {
     label: "Our clients",
     text: "are restaurants, spas, founders and institutions making progress.",
   },
   servicesSection: {
-    small: "One small studio for",
+    small: "Our services create real impact",
     big: ["Everything", "digital."],
     heading: "Services",
     learnMore: "Learn more",
     projects: "Projects",
+    goToServices: "Go to services",
   },
   facts: {
     about: "About",
@@ -67,15 +92,24 @@ const en = {
     aboutLink: "About the studio →",
   },
   cta: {
-    title: "Looking to start a digital project?",
+    title: "Ready to build something that sets your brand apart?",
+    muted: "Let’s build it together.",
     text: "We're big on collaboration, and small enough to care. No brief is too small or too complex.",
-    button: "Contact us →",
+    button: "Contact",
     emailLabel: "Email NeaEras",
     workLabel: "See our projects",
   },
   footer: {
     location: "Helsinki, Finland",
+    country: "Finland",
+    remote: "Working worldwide — remote-first.",
     credit: "Designed and built by NeaEras",
+    stayTitle: "Stay up to date",
+    stayText:
+      "We’ll send occasional updates with insights from the work we’ve shipped.",
+    emailPlaceholder: "Email Address",
+    subscribe: "Subscribe",
+    subscribed: "Subscribed",
   },
   notFound: {
     text: "This page is not here.",
@@ -86,9 +120,12 @@ const en = {
     metaDescription: "Selected projects from the NeaEras studio.",
     title: "Our work",
     label: "Selected projects",
-    heading: "A few projects we are proud of",
+    heading: "An overview of selected case studies and studio projects.",
     view: "View project",
     text: "brands, apps and systems we have shipped. Open any project to read more.",
+    ctaLead: "Ready to build something that sets your brand apart?",
+    ctaMuted: "Let’s build it together.",
+    ctaButton: "Contact",
   },
   project: {
     client: "Client",

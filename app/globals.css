@@ -55,19 +55,35 @@ body {
 }
 
 .marquee-track {
-  animation: marquee 50s linear infinite;
+  animation: marquee 45s linear infinite;
+  will-change: transform;
 }
 
-.marquee-track:hover {
+.marquee-track-reverse {
+  animation: marquee-reverse 52s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group:hover .marquee-track,
+.marquee-group:hover .marquee-track-reverse {
   animation-play-state: paused;
 }
 
 @keyframes marquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -141,6 +157,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
+  .marquee-track-reverse,
   .blob,
   .morph,
   .ticker {

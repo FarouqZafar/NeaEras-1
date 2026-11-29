@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import ScrollReveal from "@/components/ScrollReveal";
 import Image from "next/image";
-import Row from "@/components/Row";
+import { notFound } from "next/navigation";
+import clsx from "clsx";
+import ScrollReveal from "@/components/ScrollReveal";
 import ContactCta from "@/components/ContactCta";
+import Media from "@/components/Media";
 import { services as baseServices } from "@/data/services";
 import { alternates, href, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n";
-import { getProcess, getServiceExtras, getServices } from "@/data/localized";
+import { getProcess, getProjects, getServiceExtras, getServices } from "@/data/localized";
 
 type Params = { lang: Lang; slug: string };
+
+const EDITORIAL_SLUGS = new Set(["snacky", "blackstone", "ringlink", "ansari-group", "pullokiska"]);
 
 export function generateStaticParams() {
   return baseServices.map((s) => ({ slug: s.slug }));
@@ -36,176 +39,318 @@ export default function ServicePage({
   params: Params;
 }) {
   const { lang } = params;
-  const t = getDict(lang).service;
+  const dict = getDict(lang);
+  const t = dict.service;
   const services = getServices(lang);
+  const allExtras = getServiceExtras(lang);
+  const allProjects = getProjects(lang);
   const process = getProcess(lang);
+
   const service = services.find((s) => s.slug === params.slug);
   if (!service) notFound();
 
-  const extra = getServiceExtras(lang)[service.slug];
+  const extra = allExtras[service.slug];
   const next = services.find((s) => s.slug === service.nextSlug);
+  const nextExtra = next ? allExtras[next.slug] : null;
 
-  // Shrink the giant title so its longest word fits the screen.
-  // One capital letter is about 0.68 of the font size wide.
-  const longest = Math.max(...service.title.split(/\s+/).map((w) => w.length));
-  const fit = { "--fit": `${(88 / (0.68 * longest)).toFixed(2)}vw` } as React.CSSProperties;
+  const relatedProjects = extra.projects
+    .map((ref) => allProjects.find((p) => p.slug === ref.slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .slice(0, 3);
 
   return (
-    <>
-      <section className="px-5 pb-8 pt-28 md:px-6 md:pb-12 md:pt-44">
-        <div className="font-display text-xl font-extrabold uppercase tracking-tight md:text-[34px]">
-          {t.service} {service.num.replace("S", "")} —
-        </div>
-        <h1
-          style={fit}
-          className="mt-2 text-balance font-display font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-[length:min(12.5vw,var(--fit))] md:mt-4 md:text-[length:min(10.5vw,var(--fit))]"
-        >
-          {service.title}
-        </h1>
+    <article className="bg-white text-[#111111]">
+      {/* Editorial Service Hero — centered column matching reference proportions */}
+      <section className="mx-auto max-w-[860px] px-6 pb-8 pt-32 md:px-10 md:pb-10 md:pt-44">
+        <ScrollReveal>
+          {/* Service pill switcher */}
+          <nav
+            aria-label={dict.servicesSection.heading}
+            className="flex flex-wrap items-center gap-2"
+          >
+            {services.map((s) => {
+              const active = s.slug === service.slug;
+              return (
+                <Link
+                  key={s.slug}
+                  href={href(lang, `/services/${s.slug}`)}
+                  aria-current={active ? "page" : undefined}
+                  className={clsx(
+                    "rounded-full px-4 py-1.5 text-[13px] transition-colors duration-200",
+                    active
+                      ? "bg-[#111111] text-white"
+                      : "bg-[#F4F4F4] text-[#666666] hover:bg-[#EAEAEA] hover:text-[#111111]"
+                  )}
+                >
+                  {allExtras[s.slug].short}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="mt-12 md:mt-16">
+            <div className="text-[13px] font-normal text-[#9A9A9A] md:text-[14px]">
+              {t.service}
+            </div>
+            <h1 className="mt-2.5 font-sans text-[clamp(2.25rem,4.5vw,3.5rem)] font-normal leading-[1.08] tracking-[-0.032em] text-[#111111]">
+              {service.title}
+            </h1>
+          </div>
+        </ScrollReveal>
       </section>
 
-      <section className="bg-black px-5 py-16 text-white md:px-6 md:py-24">
-        <div className="grid gap-10 md:grid-cols-2">
-          <div>
-            <p className="text-2xl leading-snug md:text-[32px]">{extra.lead}</p>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-              {service.tagline} {service.description}
-            </p>
-          </div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-smoke">
-            {extra.image ? (
+      {/* Centered Editorial Cover Image */}
+      {extra.image && (
+        <section className="mx-auto max-w-[860px] px-6 md:px-10">
+          <ScrollReveal>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[8px] bg-[#F2F2F2]">
               <Image
                 src={extra.image}
-                alt=""
+                alt={service.title}
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-top"
+                sizes="(max-width: 860px) 100vw, 860px"
+                className="object-cover object-center"
               />
-            ) : (
-              <div
-                className="absolute inset-0 grid place-items-center font-display text-[8vw] font-extrabold uppercase tracking-tightest text-black md:text-[5vw]"
-                style={{
-                  background:
-                    "radial-gradient(80% 90% at 20% 20%, #FFC2B0 0%, transparent 70%), #F6E7D3",
-                }}
-              >
-                {extra.short}
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="no-scrollbar -mx-5 mt-8 flex snap-x gap-4 overflow-x-auto px-5 md:-mx-6 md:px-6">
-          {extra.cards.map((c) => (
-            <div
-              key={c.title}
-              className="flex min-h-[190px] w-[78vw] shrink-0 snap-start flex-col rounded-xl bg-white p-6 text-black sm:w-[340px]"
-            >
-              <h2 className="font-display text-lg font-extrabold uppercase tracking-tight">
-                {c.title}
-              </h2>
-              <p className="mt-4 text-[15px] leading-relaxed">{c.text}</p>
             </div>
+          </ScrollReveal>
+        </section>
+      )}
+
+      {/* Below-Cover Split Intro + Capability Cards */}
+      <section className="mx-auto max-w-[860px] px-6 py-16 md:px-10 md:py-24">
+        <ScrollReveal>
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-[0.34fr_0.66fr] md:gap-12">
+            <div>
+              <h2 className="text-[15px] font-normal text-[#111111]">
+                {t.get}
+              </h2>
+              <ul className="mt-4 space-y-1.5 text-[14px] leading-[1.65] text-[#9A9A9A] md:text-[15px]">
+                {extra.cards.map((c) => (
+                  <li key={c.title}>{c.title}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className="font-sans text-[22px] font-normal leading-[1.32] tracking-[-0.025em] text-[#111111] sm:text-[26px] md:text-[30px]">
+                {extra.lead} {service.tagline}
+              </p>
+              <p className="mt-5 text-[15px] leading-[1.65] text-[#666666] md:text-[16px]">
+                {service.description}
+              </p>
+            </div>
+          </div>
+        </ScrollReveal>
+
+        <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {extra.cards.map((c, i) => (
+            <ScrollReveal key={c.title} delay={i * 0.05}>
+              <div className="flex h-full flex-col rounded-[8px] bg-[#F7F7F7] p-6">
+                <h3 className="text-[15px] font-medium tracking-[-0.015em] text-[#111111]">
+                  {c.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.58] text-[#7A7A7A]">
+                  {c.text}
+                </p>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
-      <div className="pt-20 md:pt-32">
-        <Row label={t.get}>
-          <ul className="border-b hairline">
-            {service.deliverables.map((d) => (
-              <ScrollReveal key={d}>
-                <li className="border-t hairline py-5 text-xl font-medium tracking-tight md:text-2xl">
-                  {d}
-                </li>
-              </ScrollReveal>
-            ))}
-          </ul>
-        </Row>
-
-        <Row label={t.fit}>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {service.whereItFits.map((f) => (
-              <ScrollReveal key={f}>
-                <div className="h-full rounded-xl bg-warm p-6 text-lg leading-snug md:p-8">
-                  {f}
-                </div>
-              </ScrollReveal>
-            ))}
+      {/* Numbered Swiss Editorial Details */}
+      <div className="mx-auto max-w-[860px] px-6 md:px-10">
+        {/* 01 — What you get */}
+        <section className="border-t border-black/[0.08] py-16 md:py-24">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-[0.34fr_0.66fr] md:gap-10">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-[12px] text-[#9A9A9A]">01</span>
+              <h2 className="text-[15px] font-medium text-[#111111]">{t.get}</h2>
+            </div>
+            <ul className="divide-y divide-black/[0.08] border-b border-t border-black/[0.08]">
+              {service.deliverables.map((d) => (
+                <ScrollReveal key={d}>
+                  <li className="py-4 text-[17px] font-normal tracking-[-0.015em] text-[#111111] md:py-5 md:text-[19px]">
+                    {d}
+                  </li>
+                </ScrollReveal>
+              ))}
+            </ul>
           </div>
-        </Row>
+        </section>
 
-        <Row label={t.end}>
-          <ol className="space-y-6">
-            {service.whatYoullHave.map((w, i) => (
-              <ScrollReveal key={w}>
-                <li className="flex items-baseline gap-5 text-xl leading-snug md:text-2xl">
-                  <span className="label w-6 shrink-0 text-ink/50">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="max-w-2xl">{w}</span>
-                </li>
-              </ScrollReveal>
-            ))}
-          </ol>
-        </Row>
-
-        <Row label={t.how}>
-          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-4">
-            {process.map((p) => (
-              <ScrollReveal key={p.num}>
-                <div className="label text-ink/50">{p.num}</div>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight">{p.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink/70">
-                  {p.description}
-                </p>
-              </ScrollReveal>
-            ))}
+        {/* 02 — Good fit if */}
+        <section className="border-t border-black/[0.08] py-16 md:py-24">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-[0.34fr_0.66fr] md:gap-10">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-[12px] text-[#9A9A9A]">02</span>
+              <h2 className="text-[15px] font-medium text-[#111111]">{t.fit}</h2>
+            </div>
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {service.whereItFits.map((f, i) => (
+                <ScrollReveal key={f} delay={i * 0.05}>
+                  <div className="h-full rounded-[8px] bg-[#F7F7F7] p-6 text-[15px] leading-[1.55] text-[#222222] md:text-[16px]">
+                    {f}
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
-        </Row>
+        </section>
 
-        <Row label={t.questions}>
-          <div className="border-b hairline">
-            {service.faq.map((f) => (
-              <details key={f.q} className="group border-t hairline">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-medium tracking-tight md:text-2xl [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span
-                    aria-hidden
-                    className="shrink-0 text-3xl font-light transition-transform duration-300 group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="max-w-2xl pb-8 leading-relaxed text-ink/70">{f.a}</p>
-              </details>
-            ))}
+        {/* 03 — At the end */}
+        <section className="border-t border-black/[0.08] py-16 md:py-24">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-[0.34fr_0.66fr] md:gap-10">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-[12px] text-[#9A9A9A]">03</span>
+              <h2 className="text-[15px] font-medium text-[#111111]">{t.end}</h2>
+            </div>
+            <ol className="space-y-5">
+              {service.whatYoullHave.map((w, i) => (
+                <ScrollReveal key={w} delay={i * 0.05}>
+                  <li className="flex items-baseline gap-4 text-[17px] leading-[1.5] text-[#111111] md:text-[19px]">
+                    <span className="w-6 shrink-0 font-mono text-[12px] text-[#9A9A9A]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{w}</span>
+                  </li>
+                </ScrollReveal>
+              ))}
+            </ol>
           </div>
-        </Row>
+        </section>
 
-        {next && (
-          <Link
-            href={href(lang, `/services/${next.slug}`)}
-            className="group block border-t hairline px-5 py-14 md:px-6 md:py-20"
-          >
-            <div className="label text-ink/60">{t.next}</div>
-            <div className="mt-4 flex items-end justify-between gap-6">
-              <span className="min-w-0 font-display text-4xl font-extrabold uppercase leading-[0.9] tracking-[-0.04em] transition-colors [overflow-wrap:anywhere] group-hover:text-accent md:text-7xl">
-                {next.title}
+        {/* 04 — How we work */}
+        <section className="border-t border-black/[0.08] py-16 md:py-24">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-[0.34fr_0.66fr] md:gap-10">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-[12px] text-[#9A9A9A]">04</span>
+              <h2 className="text-[15px] font-medium text-[#111111]">{t.how}</h2>
+            </div>
+            <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2">
+              {process.map((p, i) => (
+                <ScrollReveal key={p.num} delay={i * 0.06}>
+                  <div className="font-mono text-[12px] text-[#9A9A9A]">{p.num}</div>
+                  <h3 className="mt-2 text-[17px] font-medium tracking-[-0.015em] text-[#111111]">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-[1.6] text-[#7A7A7A] md:text-[15px]">
+                    {p.description}
+                  </p>
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 05 — Questions (FAQ) */}
+        <section className="border-t border-black/[0.08] py-16 md:py-24">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-[0.34fr_0.66fr] md:gap-10">
+            <div className="flex items-baseline gap-3">
+              <span className="font-mono text-[12px] text-[#9A9A9A]">05</span>
+              <h2 className="text-[15px] font-medium text-[#111111]">{t.questions}</h2>
+            </div>
+            <div className="divide-y divide-black/[0.08] border-b border-t border-black/[0.08]">
+              {service.faq.map((f) => (
+                <details key={f.q} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[16px] font-medium tracking-[-0.01em] text-[#111111] md:text-[18px] [&::-webkit-details-marker]:hidden">
+                    <span>{f.q}</span>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[20px] font-light text-[#8E8E8E] transition-all duration-300 group-hover:bg-[#F2F2F2] group-hover:text-[#111111] group-open:rotate-45 group-open:bg-[#111111] group-open:text-white"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="pb-6 pr-8 text-[15px] leading-[1.65] text-[#666666]">
+                    {f.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Related Case Studies */}
+      {relatedProjects.length > 0 && (
+        <section className="mx-auto max-w-[1440px] px-6 py-16 md:px-12 md:py-24 lg:px-16">
+          <ScrollReveal>
+            <div className="mb-6 flex items-center justify-between border-t border-black/[0.08] pt-12">
+              <span className="text-[15px] font-normal text-[#111111]">
+                {dict.servicesSection.projects}
               </span>
+              <Link
+                href={href(lang, "/work")}
+                className="text-[14px] text-[#8E8E8E] transition-colors hover:text-[#111111]"
+              >
+                {dict.featured.all} ↗
+              </Link>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedProjects.map((p, i) => (
+              <ScrollReveal key={p.slug} delay={i * 0.08}>
+                <Link href={href(lang, `/work/${p.slug}`)} className="group block">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-[#F2F2F2]">
+                    <Media
+                      project={p}
+                      position={EDITORIAL_SLUGS.has(p.slug) ? "object-center" : "object-top"}
+                      pictureWord={dict.project.picture}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-4 left-4 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-white text-[17px] text-[#111111] opacity-0 shadow-[0_4px_20px_rgba(0,0,0,0.12)] transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100"
+                    >
+                      →
+                    </span>
+                  </div>
+                  <div className="mt-3 text-[15px] font-normal text-[#111111]">
+                    {p.name}
+                  </div>
+                  <div className="mt-0.5 text-[14px] text-[#9A9A9A]">
+                    {p.category}
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Next Service Card */}
+      {next && nextExtra && (
+        <section className="mx-auto max-w-[1440px] px-6 pb-8 pt-6 md:px-12 lg:px-16">
+          <ScrollReveal>
+            <Link
+              href={href(lang, `/services/${next.slug}`)}
+              className="group flex flex-col justify-between gap-6 rounded-[12px] bg-[#F7F7F7] p-8 transition-colors duration-300 hover:bg-[#F0F0F0] md:flex-row md:items-center md:p-12"
+            >
+              <div>
+                <div className="text-[13px] text-[#8E8E8E]">{t.next}</div>
+                <div className="mt-2 font-sans text-[28px] font-normal leading-tight tracking-[-0.03em] text-[#111111] md:text-[40px]">
+                  {next.title}
+                </div>
+                <p className="mt-2 max-w-lg text-[15px] text-[#7A7A7A]">
+                  {nextExtra.lead}
+                </p>
+              </div>
               <span
-                aria-hidden
-                className="text-4xl transition-transform duration-500 group-hover:translate-x-2 md:text-7xl"
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[20px] text-[#111111] shadow-sm transition-all duration-300 group-hover:translate-x-1 group-hover:bg-[#111111] group-hover:text-white"
               >
                 →
               </span>
-            </div>
-          </Link>
-        )}
-      </div>
+            </Link>
+          </ScrollReveal>
+        </section>
+      )}
 
+      {/* Unified Pre-Footer Contact CTA */}
       <ContactCta lang={lang} />
-    </>
+    </article>
   );
 }

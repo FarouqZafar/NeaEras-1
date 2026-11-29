@@ -13,7 +13,7 @@ export default function RevealLine({
   className?: string;
 }) {
   return (
-    <span className="-mt-[0.16em] block overflow-hidden pb-[0.05em] pt-[0.16em]">
+    <span className="-mb-[0.1em] -mt-[0.16em] block overflow-hidden pb-[0.14em] pt-[0.16em]">
       <motion.span
         initial={{ y: "110%" }}
         animate={{ y: "0%" }}

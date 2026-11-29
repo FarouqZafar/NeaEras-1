@@ -24,7 +24,7 @@ export default function HomePage({ params }: { params: { lang: Lang } }) {
       <Hero t={t.hero} size={t.sizes.hero} />
       <Statement t={t.statement} />
       <FeaturedWork lang={lang} />
-      <ClientPills t={t.pills} />
+      <ClientPills lang={lang} t={t.pills} />
       <Services
         lang={lang}
         t={t.servicesSection}

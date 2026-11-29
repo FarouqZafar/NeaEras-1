@@ -16,7 +16,7 @@ export const serviceExtras: Record<
   "web-design-development": {
     short: "Web Design",
     lead: "Fast, distinctive websites that are easy to run.",
-    image: "/work/kellin-kynnet/01.jpg",
+    image: "/work/snacky/02.png",
     projects: [
       { slug: "kellin-kynnet" },
       { slug: "kello-kellari" },
@@ -36,7 +36,7 @@ export const serviceExtras: Record<
   "mobile-apps": {
     short: "Mobile Apps",
     lead: "iOS and Android apps, from first screen to store review.",
-    image: "/work/ringlink/01.jpg",
+    image: "/work/ringlink/07.png",
     projects: [
       { slug: "ringlink" },
       { slug: "cavemans-burger", image: "/work/cavemans-burger/mobile.jpg" },
@@ -52,11 +52,11 @@ export const serviceExtras: Record<
   "brand-visual-identity": {
     short: "Branding",
     lead: "Identities that survive the jump from screen to print.",
-    image: "/work/pullokiska/brand-01.jpg",
+    image: "/work/blackstone/07.png",
     projects: [
-      { slug: "pullokiska", image: "/work/pullokiska/brand-01.jpg" },
-      { slug: "blackstone", image: "/work/blackstone/03.jpg" },
-      { slug: "ansari-group", image: "/work/ansari-group/02.jpg" },
+      { slug: "pullokiska", image: "/work/pullokiska/02.png" },
+      { slug: "blackstone", image: "/work/blackstone/03.png" },
+      { slug: "ansari-group", image: "/work/ansari-group/02.png" },
       { slug: "wecontrol" },
     ],
     cards: [
@@ -70,7 +70,7 @@ export const serviceExtras: Record<
   "enterprise-systems": {
     short: "Enterprise",
     lead: "The quiet systems that keep everything running.",
-    image: null,
+    image: "/work/ansari-group/os-dashboard.png",
     projects: [],
     cards: [
       { title: "Odoo ERP", text: "Modules, workflows and custom views built on Odoo." },

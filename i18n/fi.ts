@@ -29,7 +29,9 @@ const fi: Dict = {
     language: "Kieli",
   },
   hero: {
-    lines: ["Rakennamme", "digitaalisia", "kokemuksia"],
+    lines: ["Suunnittelemme ja", "rakennamme kestäviä", "digituotteita."],
+    blurb:
+      "Helsinkiläinen studio, joka rakentaa verkko-, mobiili- ja yritystason tuotteita tiimeille, joille jokainen yksityiskohta merkitsee.",
     ticker: [
       "Koska hidas sivusto on suljettu ovi.",
       "Koska asiakkaasi päättävät kolmessa sekunnissa.",
@@ -39,10 +41,32 @@ const fi: Dict = {
   statement: {
     q1: "Mikä sitten tekee digitaalisesta kokemuksesta hyvän?",
     q2: "Ja miten sellainen rakennetaan?",
-    lead: "Tässä töitä, jotka vastaavat kysymykseen:",
+    lead: "Olemme design- ja kehitysstudio, joka työskentelee kunnianhimoisten tiimien rinnalla brändin terävöittämiseksi, digituotteiden luomiseksi ja skaalautuvien ohjelmistojen julkaisemiseksi.",
+    pillars: [
+      {
+        title: "Verkkosivustot ja alustat",
+        description:
+          "Saat nopeita ja erottuvia verkkokokemuksia, jotka tukevat liiketoimintaasi ja jäävät mieleen.",
+      },
+      {
+        title: "Vahvempi brändi",
+        description:
+          "Saat visuaalisen identiteetin ja design-järjestelmän, jonka ihmiset tunnistavat ja johon he luottavat.",
+      },
+      {
+        title: "Yritysjärjestelmät ja tekoäly",
+        description:
+          "Saat älykkäämpiä työkaluja ja skaalautuvia alustoja, jotka säästävät aikaa ja tukevat kasvua.",
+      },
+      {
+        title: "Digitaaliset tuotteet",
+        description:
+          "Saat viimeisteltyjä verkko- ja mobiilisovelluksia, jotka ratkaisevat oikeita ongelmia ja skaalautuvat.",
+      },
+    ],
   },
   featured: {
-    all: "Katso kaikki projektit →",
+    all: "Kaikki työt",
     view: "Katso",
     label: "Valikoidut työt",
   },
@@ -51,11 +75,12 @@ const fi: Dict = {
     text: "ravintoloita, kylpylöitä, perustajia ja instituutioita, jotka vievät asioita eteenpäin.",
   },
   servicesSection: {
-    small: "Yksi pieni studio hoitaa",
+    small: "Palvelumme luovat todellista vaikuttavuutta",
     big: ["Kaiken", "digin."],
     heading: "Palvelut",
     learnMore: "Lue lisää",
     projects: "Projektit",
+    goToServices: "Siirry palveluihin",
   },
   facts: {
     about: "Meistä",
@@ -67,15 +92,24 @@ const fi: Dict = {
     aboutLink: "Lisää studiosta →",
   },
   cta: {
-    title: "Onko mielessäsi digitaalinen projekti?",
+    title: "Valmis rakentamaan jotain, joka erottaa brändisi muista?",
+    muted: "Rakennetaan se yhdessä.",
     text: "Uskomme yhteistyöhön ja olemme tarpeeksi pieni välittääksemme. Mikään toimeksianto ei ole liian pieni tai liian monimutkainen.",
-    button: "Ota yhteyttä →",
+    button: "Ota yhteyttä",
     emailLabel: "Lähetä sähköpostia NeaErasille",
     workLabel: "Katso projektimme",
   },
   footer: {
     location: "Helsinki, Suomi",
+    country: "Suomi",
+    remote: "Työskentelemme maailmanlaajuisesti — etänä.",
     credit: "Suunnittelu ja toteutus: NeaEras",
+    stayTitle: "Pysy ajan tasalla",
+    stayText:
+      "Lähetämme satunnaisesti kuulumisia ja oivalluksia toteuttamistamme projekteista.",
+    emailPlaceholder: "Sähköpostiosoite",
+    subscribe: "Tilaa",
+    subscribed: "Tilattu",
   },
   notFound: {
     text: "Tätä sivua ei löydy.",
@@ -86,9 +120,12 @@ const fi: Dict = {
     metaDescription: "Valikoituja projekteja NeaEras-studiolta.",
     title: "Työmme",
     label: "Valikoidut projektit",
-    heading: "Muutama projekti, joista olemme ylpeitä",
+    heading: "Katsaus valikoituihin asiakasprojekteihin ja studion töihin.",
     view: "Katso projekti",
     text: "brändejä, sovelluksia ja järjestelmiä, jotka olemme toteuttaneet. Avaa projekti ja lue lisää.",
+    ctaLead: "Valmis ottamaan seuraavan askeleen liiketoiminnassasi?",
+    ctaMuted: "Aloitetaan keskustelu.",
+    ctaButton: "Ota yhteyttä",
   },
   project: {
     client: "Asiakas",

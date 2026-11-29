@@ -24,8 +24,8 @@ export type Project = {
   impact: string;
 };
 
-const shots = (slug: string, files: string[]) =>
-  files.map((f) => `/work/${slug}/${f}.jpg`);
+const shots = (slug: string, files: string[], ext = "jpg") =>
+  files.map((f) => `/work/${slug}/${f}.${ext}`);
 
 export const projects: Project[] = [
   {
@@ -39,16 +39,8 @@ export const projects: Project[] = [
     color: "#4EA8DE",
     year: "2024",
     category: "Web Design & Branding",
-    images: shots("pullokiska", [
-      "01",
-      "brand-01",
-      "brand-02",
-      "04",
-      "brand-03",
-      "brand-04",
-      "02",
-    ]),
-    mobile: "/work/pullokiska/mobile.jpg",
+    images: shots("pullokiska", ["01", "02", "03", "04", "05", "06"], "png"),
+    mobile: null,
     caption: "A roadside classic, redrawn.",
     headline: "Giving a roadside classic a new identity",
     statement: "Same coffee pot since 1957. A sharper face for today.",
@@ -159,8 +151,8 @@ export const projects: Project[] = [
     color: "#FF5A36",
     year: "2025",
     category: "Mobile App",
-    images: shots("ringlink", ["01", "02", "03", "04"]),
-    mobile: "/work/ringlink/mobile.jpg",
+    images: shots("ringlink", ["01", "02", "03", "04", "05", "06", "07"], "png"),
+    mobile: null,
     caption: "One alarm for the whole group.",
     headline: "Shipping a shared alarm to the App Store",
     statement: "An alarm that rings for everyone at once.",
@@ -186,8 +178,8 @@ export const projects: Project[] = [
     color: "#F6D21F",
     year: "2026",
     category: "Web Design & Development",
-    images: shots("snacky", ["01", "02", "03", "04", "05"]),
-    mobile: "/work/snacky/mobile.jpg",
+    images: shots("snacky", ["01", "02", "03", "04", "05", "06", "07"], "png"),
+    mobile: null,
     caption: "Helsinki legends since 1980.",
     headline: "A new home for a Helsinki burger legend",
     statement: "American diner, Helsinki attitude.",
@@ -270,7 +262,7 @@ export const projects: Project[] = [
     color: "#1F1F1F",
     year: "",
     category: "Web Design & Branding",
-    images: shots("blackstone", ["01", "02", "03", "04", "05"]),
+    images: shots("blackstone", ["01", "02", "03", "04", "05", "06", "07"], "png"),
     mobile: null,
     caption: "A solid identity for a company that builds.",
     headline: "Rebuilding the brand of a Dubai contractor",
@@ -298,7 +290,7 @@ export const projects: Project[] = [
     color: "#2A86C7",
     year: "",
     category: "Web Design & Branding",
-    images: shots("ansari-group", ["01", "02", "03", "04", "05"]),
+    images: shots("ansari-group", ["01", "02", "03", "04"], "png"),
     mobile: null,
     caption: "One mark for a group with many businesses.",
     headline: "One identity for a group of many businesses",

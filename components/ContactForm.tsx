@@ -18,8 +18,8 @@ export default function ContactForm({ t }: { t: Dict["form"] }) {
     const body = [
       `${t.name}: ${fd.get("name")}`,
       `${t.email}: ${fd.get("email")}`,
-      `${t.scope}: ${fd.get("scope")}`,
-      `${t.budget}: ${fd.get("budget")}`,
+      `${t.scope}: ${fd.get("scope") ?? "-"}`,
+      `${t.budget}: ${fd.get("budget") ?? "-"}`,
       "",
       `${fd.get("message")}`,
     ].join("\n");
@@ -30,43 +30,56 @@ export default function ContactForm({ t }: { t: Dict["form"] }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-10">
-      <Field label={`01 / ${t.name}`} name="name" required placeholder={t.namePlaceholder} />
-      <Field
-        label={`02 / ${t.email}`}
-        name="email"
-        type="email"
-        required
-        placeholder={t.emailPlaceholder}
-      />
-      <Radios label={`03 / ${t.scope}`} name="scope" options={t.scopes} />
-      <Radios label={`04 / ${t.budget}`} name="budget" options={budgets} />
-      <div className="space-y-3">
-        <label htmlFor="message" className="label block text-ink/60">
-          05 / {t.message}
+    <form onSubmit={onSubmit} className="space-y-8">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <Field label={t.name} name="name" required placeholder={t.namePlaceholder} />
+        <Field
+          label={t.email}
+          name="email"
+          type="email"
+          required
+          placeholder={t.emailPlaceholder}
+        />
+      </div>
+
+      <Radios label={t.scope} name="scope" options={t.scopes} />
+      <Radios label={t.budget} name="budget" options={budgets} />
+
+      <div className="space-y-2.5">
+        <label htmlFor="message" className="block text-[13px] font-medium text-[#555555]">
+          {t.message}
         </label>
         <textarea
           id="message"
           name="message"
-          rows={6}
+          rows={5}
           required
           placeholder={t.messagePlaceholder}
-          className="w-full resize-none border-b hairline bg-transparent py-3 text-lg outline-none placeholder:text-ink/35 focus:border-ink"
+          className="w-full resize-none rounded-[8px] border border-black/[0.09] bg-white px-4 py-3.5 text-[15px] leading-relaxed text-[#111111] placeholder:text-[#A3A3A3] transition-colors focus:border-[#111111] focus:outline-none"
         />
       </div>
 
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="rounded-full bg-accent px-8 py-4 text-sm font-medium uppercase tracking-wide text-ink transition-transform hover:scale-[1.03] disabled:opacity-40"
-      >
-        {status === "sending" ? t.sending : t.send}
-      </button>
-      {status === "sent" && (
-        <p role="status" className="label text-ink/70">
-          {t.opening}
-        </p>
-      )}
+      <div className="flex flex-wrap items-center gap-5 pt-2">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="group inline-flex items-center gap-2 rounded-full bg-[#111111] px-7 py-3.5 text-[14px] font-normal text-white transition-opacity duration-200 hover:opacity-85 disabled:opacity-40"
+        >
+          <span>{status === "sending" ? t.sending : t.send.replace(/\s*→\s*$/, "")}</span>
+          <span
+            aria-hidden="true"
+            className="inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          >
+            ↗
+          </span>
+        </button>
+
+        {status === "sent" && (
+          <p role="status" className="text-[14px] text-[#666666]">
+            {t.opening}
+          </p>
+        )}
+      </div>
     </form>
   );
 }
@@ -85,8 +98,8 @@ function Field({
   placeholder?: string;
 }) {
   return (
-    <div className="space-y-3">
-      <label htmlFor={name} className="label block text-ink/60">
+    <div className="space-y-2.5">
+      <label htmlFor={name} className="block text-[13px] font-medium text-[#555555]">
         {label}
       </label>
       <input
@@ -95,7 +108,7 @@ function Field({
         name={name}
         required={required}
         placeholder={placeholder}
-        className="w-full border-b hairline bg-transparent py-3 text-lg outline-none placeholder:text-ink/35 focus:border-ink"
+        className="w-full rounded-[8px] border border-black/[0.09] bg-white px-4 py-3.5 text-[15px] text-[#111111] placeholder:text-[#A3A3A3] transition-colors focus:border-[#111111] focus:outline-none"
       />
     </div>
   );
@@ -112,12 +125,12 @@ function Radios({
 }) {
   return (
     <fieldset className="space-y-3">
-      <legend className="label mb-3 block text-ink/60">{label}</legend>
-      <div className="flex flex-wrap gap-2">
+      <legend className="block text-[13px] font-medium text-[#555555]">{label}</legend>
+      <div className="flex flex-wrap gap-2.5">
         {options.map((o) => (
           <label key={o} className="cursor-pointer">
             <input type="radio" name={name} value={o} className="peer sr-only" />
-            <span className="block rounded-full border border-ink/30 px-5 py-2.5 text-sm transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+            <span className="block rounded-full border border-black/[0.1] bg-white px-4 py-2 text-[14px] text-[#444444] transition-all duration-200 hover:border-black/30 hover:text-[#111111] peer-checked:border-[#111111] peer-checked:bg-[#111111] peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#111111]">
               {o}
             </span>
           </label>
