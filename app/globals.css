@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f7f6f3;
+  --ink: #151515;
+  --accent: #ff5a36;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.hairline {
+  border-color: rgba(21, 21, 21, 0.14);
+}
+
+.hairline-light {
+  border-color: rgba(247, 246, 243, 0.18);
+}
+
+/* Small uppercase label used above sections */
+.label {
+  font-family: var(--font-space-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Thin vertical guide lines behind a section */
+.guides {
+  background-image: linear-gradient(to right, rgba(21, 21, 21, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(21, 21, 21, 0.08) 1px, transparent 1px);
+  background-size: 1px 100%, 1px 100%;
+  background-position: 27% 0, 44% 0;
+  background-repeat: no-repeat;
+}
+
+.marquee-track {
+  animation: marquee 45s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-reverse {
+  animation: marquee-reverse 52s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group:hover .marquee-track,
+.marquee-group:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Soft colour shapes that drift behind the hero */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(28px);
+  will-change: transform;
+}
+
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(14vw, 26vh) rotate(40deg) scale(1.15);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(-18vw, -22vh) rotate(-50deg) scale(0.9);
+  }
+}
+
+/* Organic shape for the contact picture */
+@keyframes morph {
+  0%,
+  100% {
+    border-radius: 58% 42% 38% 62% / 52% 38% 62% 48%;
+  }
+  50% {
+    border-radius: 40% 60% 62% 38% / 44% 60% 40% 56%;
+  }
+}
+
+.morph {
+  animation: morph 14s ease-in-out infinite;
+}
+
+@keyframes ticker {
+  0%,
+  28% {
+    transform: translateY(0);
+  }
+  33%,
+  61% {
+    transform: translateY(-33.333%);
+  }
+  66%,
+  95% {
+    transform: translateY(-66.666%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-reverse,
+  .blob,
+  .morph,
+  .ticker {
+    animation: none !important;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Arrow that nudges down to invite a scroll */
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.nudge {
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+/* Round badge that follows the mouse over work pictures */
+.view-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.view-cursor span {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transform: scale(0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.view-cursor[data-on="1"] span {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nudge {
+    animation: none !important;
+  }
+}
+
+/* Finnish and Turkish have long words. Let them break inside narrow columns. */
+p,
+li,
+dd,
+h3,
+h4,
+.label {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
