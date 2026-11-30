@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import ScrollReveal from "@/components/ScrollReveal";
 import ContactCta from "@/components/ContactCta";
-import { alternates, type Lang } from "@/i18n/config";
+import { notFound } from "next/navigation";
+import { alternates, isLang, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n";
 import { getStats, getTeam } from "@/data/localized";
 
 export function generateMetadata({ params }: { params: { lang: Lang } }): Metadata {
+  if (!isLang(params.lang)) notFound();
   const t = getDict(params.lang);
   return {
     title: t.about.metaTitle,
@@ -24,6 +26,7 @@ const stack = [
 ];
 
 export default function AboutPage({ params }: { params: { lang: Lang } }) {
+  if (!isLang(params.lang)) notFound();
   const { lang } = params;
   const dict = getDict(lang);
   const t = dict.about;

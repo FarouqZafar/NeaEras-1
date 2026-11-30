@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Media from "@/components/Media";
 import ScrollReveal from "@/components/ScrollReveal";
-import { alternates, href, type Lang } from "@/i18n/config";
+import { notFound } from "next/navigation";
+import { alternates, href, isLang, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n";
 import { getProjects } from "@/data/localized";
 
 export function generateMetadata({ params }: { params: { lang: Lang } }): Metadata {
+  if (!isLang(params.lang)) notFound();
   const t = getDict(params.lang).workPage;
   return {
     title: t.metaTitle,
@@ -19,6 +21,7 @@ export function generateMetadata({ params }: { params: { lang: Lang } }): Metada
 const PRIORITY_ORDER = ["snacky", "blackstone", "ringlink", "pullokiska", "ansari-group"];
 
 export default function WorkPage({ params }: { params: { lang: Lang } }) {
+  if (!isLang(params.lang)) notFound();
   const { lang } = params;
   const t = getDict(lang);
   const all = getProjects(lang);

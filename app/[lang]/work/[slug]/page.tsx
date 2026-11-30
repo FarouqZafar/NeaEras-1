@@ -6,7 +6,7 @@ import Media from "@/components/Media";
 import ScrollReveal from "@/components/ScrollReveal";
 import ContactCta from "@/components/ContactCta";
 import { projects as baseProjects } from "@/data/projects";
-import { alternates, href, type Lang } from "@/i18n/config";
+import { alternates, href, isLang, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n";
 import { getProjects } from "@/data/localized";
 
@@ -24,6 +24,7 @@ export function generateMetadata({
 }: {
   params: Params;
 }): Metadata {
+  if (!isLang(params.lang)) notFound();
   const project = getProjects(params.lang).find((p) => p.slug === params.slug);
   if (!project) return {};
   return {
@@ -38,6 +39,7 @@ export default function ProjectPage({
 }: {
   params: Params;
 }) {
+  if (!isLang(params.lang)) notFound();
   const { lang } = params;
   const dict = getDict(lang);
   const t = dict.project;

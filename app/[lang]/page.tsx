@@ -5,11 +5,13 @@ import ClientPills from "@/components/ClientPills";
 import Services from "@/components/Services";
 import StudioFacts from "@/components/StudioFacts";
 import ContactCta from "@/components/ContactCta";
-import { href, type Lang } from "@/i18n/config";
+import { notFound } from "next/navigation";
+import { href, isLang, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n";
 import { getProjects, getServices, getServiceExtras } from "@/data/localized";
 
 export default function HomePage({ params }: { params: { lang: Lang } }) {
+  if (!isLang(params.lang)) notFound();
   const { lang } = params;
   const t = getDict(lang);
   // The Services section shows project pictures. Send only what it needs.

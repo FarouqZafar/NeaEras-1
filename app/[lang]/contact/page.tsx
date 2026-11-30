@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import ScrollReveal from "@/components/ScrollReveal";
-import { alternates, type Lang } from "@/i18n/config";
+import { notFound } from "next/navigation";
+import { alternates, isLang, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n";
 
 export function generateMetadata({ params }: { params: { lang: Lang } }): Metadata {
+  if (!isLang(params.lang)) notFound();
   const t = getDict(params.lang).contact;
   return {
     title: t.metaTitle,
@@ -14,6 +16,7 @@ export function generateMetadata({ params }: { params: { lang: Lang } }): Metada
 }
 
 export default function ContactPage({ params }: { params: { lang: Lang } }) {
+  if (!isLang(params.lang)) notFound();
   const dict = getDict(params.lang);
   const t = dict.contact;
   const intro = t.text.charAt(0).toLocaleUpperCase(params.lang) + t.text.slice(1);

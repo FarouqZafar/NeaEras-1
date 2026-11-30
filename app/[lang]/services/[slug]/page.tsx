@@ -7,7 +7,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import ContactCta from "@/components/ContactCta";
 import Media from "@/components/Media";
 import { services as baseServices } from "@/data/services";
-import { alternates, href, type Lang } from "@/i18n/config";
+import { alternates, href, isLang, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n";
 import { getProcess, getProjects, getServiceExtras, getServices } from "@/data/localized";
 
@@ -24,6 +24,7 @@ export function generateMetadata({
 }: {
   params: Params;
 }): Metadata {
+  if (!isLang(params.lang)) notFound();
   const service = getServices(params.lang).find((s) => s.slug === params.slug);
   if (!service) return {};
   return {
@@ -38,6 +39,7 @@ export default function ServicePage({
 }: {
   params: Params;
 }) {
+  if (!isLang(params.lang)) notFound();
   const { lang } = params;
   const dict = getDict(lang);
   const t = dict.service;
